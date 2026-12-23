@@ -1,0 +1,169 @@
+{
+ "about": "Shared vectors for python/uae_eibor.py and js/eibor.js. Expected values were worked out separately with 40-digit decimal arithmetic.",
+ "payment": [
+  {
+   "principal": 1000000,
+   "rate_pct": 5.0,
+   "years": 25,
+   "expected": 5845.9
+  },
+  {
+   "principal": 1000000,
+   "rate_pct": 6.0,
+   "years": 25,
+   "expected": 6443.01
+  },
+  {
+   "principal": 1600000,
+   "rate_pct": 4.99,
+   "years": 25,
+   "expected": 9344.12
+  },
+  {
+   "principal": 800000,
+   "rate_pct": 3.5,
+   "years": 20,
+   "expected": 4639.68
+  },
+  {
+   "principal": 2400000,
+   "rate_pct": 6.10428,
+   "years": 25,
+   "expected": 15616.58
+  },
+  {
+   "principal": 500000,
+   "rate_pct": 0,
+   "years": 10,
+   "expected": 4166.67
+  },
+  {
+   "principal": 3000000,
+   "rate_pct": 7.25,
+   "years": 15,
+   "expected": 27385.89
+  },
+  {
+   "principal": 1200000,
+   "rate_pct": 2.0,
+   "years": 25,
+   "expected": 5086.25
+  }
+ ],
+ "move": [
+  {
+   "principal": 1000000,
+   "rate_pct": 5.0,
+   "years": 25,
+   "move_pp": 1.0,
+   "difference_per_month": 597.11
+  },
+  {
+   "principal": 1000000,
+   "rate_pct": 5.0,
+   "years": 25,
+   "move_pp": -1.0,
+   "difference_per_month": -567.53
+  },
+  {
+   "principal": 1600000,
+   "rate_pct": 6.1,
+   "years": 25,
+   "move_pp": 1.0,
+   "difference_per_month": 1003.89
+  },
+  {
+   "principal": 2000000,
+   "rate_pct": 3.0,
+   "years": 20,
+   "move_pp": 2.0,
+   "difference_per_month": 2107.16
+  },
+  {
+   "principal": 750000,
+   "rate_pct": 4.5,
+   "years": 15,
+   "move_pp": 0.25,
+   "difference_per_month": 96.29
+  }
+ ],
+ "ltv": [
+  {
+   "price": 2000000,
+   "buyer": "expatriate",
+   "home": "first",
+   "expected": 0.8
+  },
+  {
+   "price": 5000000,
+   "buyer": "expatriate",
+   "home": "first",
+   "expected": 0.7
+  },
+  {
+   "price": 6000000,
+   "buyer": "expatriate",
+   "home": "first",
+   "expected": 0.7
+  },
+  {
+   "price": 2000000,
+   "buyer": "expatriate",
+   "home": "second_or_investment",
+   "expected": 0.6
+  },
+  {
+   "price": 5000000,
+   "buyer": "uae_national",
+   "home": "first",
+   "expected": 0.85
+  },
+  {
+   "price": 5000001,
+   "buyer": "uae_national",
+   "home": "first",
+   "expected": 0.75
+  },
+  {
+   "price": 3000000,
+   "buyer": "uae_national",
+   "home": "second_or_investment",
+   "expected": 0.65
+  },
+  {
+   "price": 1500000,
+   "buyer": "expatriate",
+   "home": "off_plan",
+   "expected": 0.5
+  },
+  {
+   "price": 1500000,
+   "buyer": "uae_national",
+   "home": "off_plan",
+   "expected": 0.5
+  }
+ ],
+ "debt_burden": [
+  {
+   "payment": 10000,
+   "income": 25000,
+   "other": 0,
+   "share": 0.4,
+   "within_cap": true
+  },
+  {
+   "payment": 10000,
+   "income": 20000,
+   "other": 0,
+   "share": 0.5,
+   "within_cap": true
+  },
+  {
+   "payment": 10000,
+   "income": 20000,
+   "other": 500,
+   "share": 0.525,
+   "within_cap": false
+  }
+ ]
+}
