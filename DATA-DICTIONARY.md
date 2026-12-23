@@ -24,7 +24,7 @@ Rates keep the five decimals of the source.
 
 ## data/eibor_monthly.csv
 
-One row per calendar month: the plain average of that month's daily fixings, four decimals.
+One row per calendar month: the plain average of that month's daily fixings, four decimals, a half rounded up.
 
 | Column | What it holds |
 |---|---|

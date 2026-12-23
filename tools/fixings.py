@@ -7,6 +7,7 @@ The header row is found by its labels, so extra title rows above it do not matte
 """
 import datetime
 import re
+from decimal import ROUND_HALF_UP, Decimal
 
 TENORS = ["overnight", "week_1", "month_1", "month_2", "month_3", "month_6", "year_1"]
 
@@ -106,8 +107,20 @@ def parse_table(rows):
     return [out[d] for d in sorted(out)]
 
 
+def average(values):
+    """Plain average to four decimals, a half rounded up, or None for an empty list.
+
+    Decimal arithmetic on the published figures: the built-in sum() of floats gives a different
+    last digit in different Python versions, so a rebuild would not match the committed file.
+    """
+    if not values:
+        return None
+    total = sum((Decimal(repr(v)) for v in values), Decimal(0))
+    return float((total / len(values)).quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP))
+
+
 def monthly_averages(daily, source):
-    """Mean of the daily fixings of each calendar month, per tenor, four decimals."""
+    """Average of the daily fixings of each calendar month, per tenor, four decimals."""
     months = {}
     for rec in daily:
         months.setdefault(rec["date"][:7], []).append(rec)
@@ -116,8 +129,7 @@ def monthly_averages(daily, source):
         recs = months[month]
         row = {"month": month, "fixing_days": len(recs)}
         for t in TENORS:
-            vals = [r[t] for r in recs if r[t] is not None]
-            row[t] = round(sum(vals) / len(vals), 4) if vals else None
+            row[t] = average([r[t] for r in recs if r[t] is not None])
         row["source"] = source
         out.append(row)
     return out

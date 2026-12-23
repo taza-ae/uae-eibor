@@ -6,6 +6,7 @@ import os
 import subprocess
 import sys
 import unittest
+from decimal import Decimal
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -76,8 +77,20 @@ class Monthly(unittest.TestCase):
                 continue
             days = [d for d in daily if d["date"].startswith(row["month"])]
             self.assertEqual(len(days), int(row["fixing_days"]))
-            vals = [float(d["month_3"]) for d in days if d["month_3"]]
-            self.assertAlmostEqual(float(row["month_3"]), sum(vals) / len(vals), places=4)
+            vals = [Decimal(d["month_3"]) for d in days if d["month_3"]]
+            exact = sum(vals) / len(vals)
+            self.assertLessEqual(abs(Decimal(row["month_3"]) - exact), Decimal("0.00005"), row["month"])
+
+    def test_halves_round_up_in_every_python_version(self):
+        # The exact averages end in 5 at the fifth decimal: 2.14375, 2.26945, 1.62075.
+        rows = {r["month"]: r for r in self.rows}
+        self.assertEqual(rows["2010-12"]["month_3"], "2.1438")
+        self.assertEqual(rows["2011-04"]["month_6"], "2.2695")
+        self.assertEqual(rows["2013-01"]["year_1"], "1.6208")
+        self.assertEqual(rows["2009-10"]["month_3"], "1.9797")
+        self.assertEqual(fixings.average([0.1, 0.2, 0.00015]), 0.1001)
+        self.assertEqual(fixings.average([1.00005]), 1.0001)
+        self.assertIsNone(fixings.average([]))
 
     def test_sources_are_named(self):
         self.assertTrue(all(r["source"] in ("open_data_portal_daily", "central_bank_yearly_file") for r in self.rows))
