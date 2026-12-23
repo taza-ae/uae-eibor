@@ -1,0 +1,94 @@
+{
+  "name": "uae-eibor",
+  "github": "taza-ae/uae-eibor",
+  "doi": "",
+  "title": "EIBOR and UAE Base Rate: History and Mortgages",
+  "subtitle": "EIBOR 2009-2016, every UAE Base Rate change, mortgage caps and payment tables",
+  "pretty_name": "EIBOR, the UAE Base Rate and home-loan payments",
+  "licence": {
+    "hf": {
+      "license": "cc-by-4.0"
+    },
+    "kaggle": "CC-BY-4.0",
+    "kaggle_fallback": "other"
+  },
+  "files": [
+    "data/eibor_daily_2009_2016.csv",
+    "data/eibor_monthly.csv",
+    "data/base_rate.csv",
+    "data/base_rate.json",
+    "data/mortgage_rules.csv",
+    "data/mortgage_rules.json",
+    "data/payment_sensitivity.csv",
+    "data/reference_fixing.json",
+    "FACTS.md",
+    "SOURCES.md",
+    "DATA-DICTIONARY.md",
+    "LICENSE.md",
+    "NOTICE",
+    "CHANGELOG.md",
+    "CITATION.cff",
+    "llms.txt"
+  ],
+  "hf_images": [
+    "figures/eibor-and-base-rate.svg",
+    "figures/one-point-move.svg"
+  ],
+  "cover": ".github/social-preview.png",
+  "hf_tags": [
+    "uae",
+    "dubai",
+    "abu-dhabi",
+    "eibor",
+    "interest-rates",
+    "central-bank",
+    "mortgage",
+    "real-estate",
+    "finance",
+    "time-series",
+    "open-data",
+    "tabular"
+  ],
+  "hf_size": "1K<n<10K",
+  "hf_configs": [
+    {
+      "config_name": "eibor_daily",
+      "data_files": "data/eibor_daily_2009_2016.csv",
+      "default": true
+    },
+    {
+      "config_name": "eibor_monthly",
+      "data_files": "data/eibor_monthly.csv"
+    },
+    {
+      "config_name": "base_rate",
+      "data_files": "data/base_rate.csv"
+    },
+    {
+      "config_name": "mortgage_rules",
+      "data_files": "data/mortgage_rules.csv"
+    },
+    {
+      "config_name": "payment_sensitivity",
+      "data_files": "data/payment_sensitivity.csv"
+    }
+  ],
+  "kaggle_keywords": [
+    "finance",
+    "economics",
+    "housing",
+    "asia",
+    "tabular"
+  ],
+  "update_frequency": "monthly",
+  "notebook_title": "UAE EIBOR and Base Rate: starter",
+  "sources": "EIBOR fixings 2009 to 2016: Central Bank of the UAE through the Bayanat Portal, UAE Open Data Platform (CC BY 4.0). Base Rate: the Central Bank's announcements as carried by the Emirates News Agency. Mortgage rules: the Central Bank's Regulations Regarding Mortgage Loans. SOURCES.md has the links and the reuse terms.",
+  "credit_line": "Source: Taza (https://taza.ae), uae-eibor",
+  "notebook_tags": [
+    "finance",
+    "economics",
+    "asia",
+    "beginner",
+    "pandas"
+  ]
+}

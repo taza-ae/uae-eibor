@@ -1,0 +1,103 @@
+{
+ "eibor_daily_2009_2016.csv": {
+  "description": "EIBOR daily fixings, 1 October 2009 to 29 December 2016, one row per fixing day. Central Bank of the UAE through the Bayanat Portal, CC BY 4.0. Rates in percent a year, five decimals.",
+  "columns": {
+   "date": "Day of the fixing (YYYY-MM-DD)",
+   "value_date": "Value date the source gives for that fixing",
+   "overnight": "Overnight EIBOR, percent a year; in the series from 25 June 2013",
+   "week_1": "1-week EIBOR, percent a year",
+   "month_1": "1-month EIBOR, percent a year",
+   "month_2": "2-month EIBOR, percent a year; last published on 9 December 2013",
+   "month_3": "3-month EIBOR, percent a year",
+   "month_6": "6-month EIBOR, percent a year",
+   "year_1": "1-year EIBOR, percent a year"
+  }
+ },
+ "eibor_monthly.csv": {
+  "description": "Monthly averages of the daily EIBOR fixings by tenor, four decimals, with the number of fixing days and the source of each month.",
+  "columns": {
+   "month": "Calendar month (YYYY-MM)",
+   "fixing_days": "Number of fixing days in the month",
+   "overnight": "Average overnight EIBOR in the month; empty when published on fewer than half of the fixing days",
+   "week_1": "Average 1-week EIBOR in the month",
+   "month_1": "Average 1-month EIBOR in the month",
+   "month_2": "Average 2-month EIBOR in the month; empty when published on fewer than half of the fixing days",
+   "month_3": "Average 3-month EIBOR in the month",
+   "month_6": "Average 6-month EIBOR in the month",
+   "year_1": "Average 1-year EIBOR in the month",
+   "source": "open_data_portal_daily (averaged from the open daily file) or central_bank_yearly_file (see SOURCES.md)"
+  }
+ },
+ "base_rate.csv": {
+  "description": "The Central Bank of the UAE's Base Rate (the rate of its Overnight Deposit Facility): the launch on 12 July 2020 and every announced change, each with its announcement.",
+  "columns": {
+   "effective_date": "First day the level applies (YYYY-MM-DD)",
+   "rate_pct": "The Base Rate from that day, percent a year",
+   "previous_rate_pct": "The level before; empty for the launch",
+   "change_bp": "The move in basis points (100 = 1 percentage point); empty for the launch",
+   "announced": "Date in the announcement's dateline",
+   "level_basis": "stated (the announcement gives the level), derived from the previous level (it gives the move only) or derived from the next level (the launch)",
+   "source_url": "The announcement as carried by the Emirates News Agency"
+  }
+ },
+ "base_rate.json": {
+  "description": "The Base Rate table as JSON, with the title of each announcement, the phrase that states the change, and notes on how the table was put together."
+ },
+ "mortgage_rules.csv": {
+  "description": "Five rules of the Central Bank of the UAE's Regulations Regarding Mortgage Loans: loan-to-value caps, longest term, debt burden limit, stress test, income multiples.",
+  "columns": {
+   "id": "Record id, the same as in taza-ae/dubai-property-rules",
+   "title": "Name of the rule",
+   "summary": "The rule in one or two lines, in our own words",
+   "value": "The rule as data: a number, or JSON with the bands by buyer, home and price",
+   "unit": "Unit of value",
+   "effective_from": "First day the rule applies in this form",
+   "where": "Article and item of the regulations",
+   "source_title": "Title of the official text",
+   "source_url": "Link to the official text in the CBUAE Rulebook",
+   "reference": "The repository the record is repeated from",
+   "checked": "Day the official text was last read"
+  }
+ },
+ "mortgage_rules.json": {
+  "description": "The mortgage rules as JSON, with who each rule applies to and notes on the wording of the official text."
+ },
+ "payment_sensitivity.csv": {
+  "description": "What one percentage point does to the level monthly payment of a loan of AED 1,000,000, for terms of 10 to 25 years and starting rates of 1% to 10%.",
+  "columns": {
+   "term_years": "Term of the loan in years",
+   "rate_pct": "Rate before the move, percent a year",
+   "payment_aed": "Monthly payment at that rate, AED",
+   "payment_one_point_higher_aed": "Monthly payment at one point more, same balance and term, AED",
+   "difference_aed": "The second minus the first, AED a month",
+   "difference_pct": "The difference as a percentage of the first payment"
+  }
+ },
+ "reference_fixing.json": {
+  "description": "One day's EIBOR fixing (six tenors) quoted from the Central Bank of the UAE's EIBOR page with the date it was read. An example, not a series."
+ },
+ "FACTS.md": {
+  "description": "Twelve quotable facts, each with its period and source, written by the build script from the data files."
+ },
+ "SOURCES.md": {
+  "description": "Every source with its reuse terms, what was changed, and why the daily fixings after 2016 are not copied."
+ },
+ "DATA-DICTIONARY.md": {
+  "description": "Every column of every file explained."
+ },
+ "LICENSE.md": {
+  "description": "Licence: our tables and documentation CC BY 4.0; the 2009 to 2016 fixings CC BY 4.0 from the Bayanat Portal; code MIT."
+ },
+ "NOTICE": {
+  "description": "Credit line and the notices of the data included."
+ },
+ "CHANGELOG.md": {
+  "description": "What changed in each release."
+ },
+ "CITATION.cff": {
+  "description": "How to cite this dataset."
+ },
+ "llms.txt": {
+  "description": "A short summary for language models, with the credit line."
+ }
+}
