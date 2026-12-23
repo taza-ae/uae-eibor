@@ -1,0 +1,16 @@
+{
+ "about": "Files taken from the UAE open data portal (Bayanat), dataset 'Emirates Interbank Offered Rates', publisher Central Bank of the UAE. Licence of the portal's datasets: CC BY 4.0.",
+ "dataset_page": "https://bayanat.ae/en/Datasets/Dataset-info?id=KtJDCeyeZfa_Gvt0Z-BgpHjS_vASl420uxkLEd48TGo",
+ "licence": "https://bayanat.ae/en/Copyright",
+ "resources": [
+  {
+   "file_id": 9208,
+   "name": "EMIRATES INTERBANK OFFERED RATES 2009-2016",
+   "file": "emirates-interbank-offered-rates-2009-2016.xlsx",
+   "sha256": "d70b391fd3e0a6f2572c06b00355d8b24fde81ff270b9758924ae5796957be74",
+   "bytes": 136858,
+   "fetched": "2026-12-23"
+  }
+ ],
+ "note": "file_id is the portal's number for the file. The id in the portal's download link changes with every visit, so it is read from the dataset page each time."
+}
