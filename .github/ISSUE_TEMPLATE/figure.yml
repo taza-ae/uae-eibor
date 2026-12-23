@@ -1,0 +1,31 @@
+name: A figure looks wrong or is out of date
+description: A rate, a date or a rule that differs from the official source, or a Base Rate change that is missing.
+title: "[figure] "
+labels: ["figure"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Please link the official page or announcement that shows the figure.
+        Do not post personal details, loan documents or account numbers here; issues are public.
+  - type: input
+    id: where
+    attributes:
+      label: File and row
+      description: For example "data/base_rate.csv, 2026-12-10" or "data/mortgage_rules.csv, cbuae.ltv".
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source
+      description: Link to the Central Bank's page, the announcement or the open data portal, and the date you read it.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What it says
+      description: The figure as the source states it.
+    validations:
+      required: true

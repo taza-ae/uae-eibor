@@ -1,0 +1,52 @@
+# Once a month: looks at the UAE open data portal for a new or changed EIBOR file and at the news agency's sitemap
+# for a Base Rate announcement that is not in the table yet. A changed open file is rebuilt, tested and committed;
+# anything that needs a person becomes one issue. The Central Bank's own site is not scraped: the run only notes
+# whether its page answered (see SOURCES.md).
+name: refresh
+on:
+  schedule:
+    - cron: "0 5 4 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Look for anything new
+        id: look
+        run: |
+          python3 tools/refresh.py | tee report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Test and commit the rebuilt data
+        if: steps.look.outputs.changed == 'true'
+        run: |
+          python3 -m unittest discover -s tests
+          if [ -n "$(git status --porcelain sources data docs figures FACTS.md)" ]; then
+            git config user.name "Taza"
+            git config user.email "info@taza.ae"
+            git add sources data docs figures FACTS.md
+            git commit -m "Refresh the open EIBOR file and rebuild"
+            git push
+          fi
+      - name: Open or update the issue
+        if: steps.look.outputs.attention == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Monthly check: something to read"
+          num=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body-file report.md
+          else
+            gh issue create --title "$title" --body-file report.md
+          fi

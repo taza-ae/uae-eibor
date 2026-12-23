@@ -1,0 +1,24 @@
+name: An open source for EIBOR after 2016
+description: You know of an open copy of the later fixings, or you can confirm the terms for reusing them.
+title: "[source] "
+labels: ["source"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The daily fixings after 2016 are not in this repository because the terms of the site that publishes them limit
+        reuse (see SOURCES.md). If that has changed, tell us where it says so.
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: The page that publishes the data or states the reuse terms.
+    validations:
+      required: true
+  - type: textarea
+    id: terms
+    attributes:
+      label: What the terms say
+      description: The licence or the sentence that allows reuse, and the date you read it.
+    validations:
+      required: true
