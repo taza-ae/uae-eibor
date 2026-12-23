@@ -1,0 +1,248 @@
+{
+ "what": "The Base Rate of the Central Bank of the UAE: the interest rate of its Overnight Deposit Facility, one record per announced change.",
+ "source": "Announcements of the Central Bank of the UAE as carried by the Emirates News Agency (WAM), wam.ae. Each record links the announcement it was read in.",
+ "checked": "2026-12-23",
+ "level_basis": {
+  "stated": "the announcement gives the new level",
+  "derived from the previous level": "the announcement gives the move only; the level is the previous level plus the move",
+  "derived from the next level": "the announcement gives no level; it is the next announced level minus that move"
+ },
+ "notes": [
+  "The facility started on 12 July 2020. The launch announcement names the Base Rate but not its level; 0.10% is worked back from the announcement of 17 June 2021 (a rise of 5 basis points to 15 basis points).",
+  "The four announcements of March to July 2022 give the move only. Their levels are chained from the stated 0.15% and end at 2.40%, which the announcement of 21 September 2022 states as its starting level.",
+  "From September 2024 the announcements give the effective date without a year; the year is the year of the announcement.",
+  "Every announcement from June 2021 on keeps the rate for borrowing from the Central Bank through its standing credit facilities at 50 basis points above the Base Rate.",
+  "The Base Rate was first anchored to the US Federal Reserve's Interest on Excess Reserves and, from 29 July 2021, to its Interest on Reserve Balances."
+ ],
+ "changes": [
+  {
+   "effective_date": "2020-07-12",
+   "rate_pct": 0.1,
+   "announced": "2020-07-06",
+   "level_basis": "derived from the next level",
+   "source_title": "Central Bank launches new 'Overnight Deposit Facility' for banks",
+   "source_url": "https://www.wam.ae/en/article/hszrak19-central-bank-launches-new-overnight-deposit",
+   "where": "Effective 12th July, 2020, the Central Bank of the UAE"
+  },
+  {
+   "effective_date": "2021-06-17",
+   "rate_pct": 0.15,
+   "previous_rate_pct": 0.1,
+   "change_bp": 5,
+   "announced": "2021-06-17",
+   "level_basis": "stated",
+   "source_title": "CBUAE raises base rate by 5 basis points",
+   "source_url": "https://www.wam.ae/en/article/hszrcifi-cbuae-raises-base-rate-basis-points",
+   "where": "The new Base Rate set by the CBUAE is 15 basis points"
+  },
+  {
+   "effective_date": "2022-03-17",
+   "rate_pct": 0.4,
+   "previous_rate_pct": 0.15,
+   "change_bp": 25,
+   "announced": "2022-03-16",
+   "level_basis": "derived from the previous level",
+   "source_title": "CBUAE raises Base Rate by 25 basis points",
+   "source_url": "https://www.wam.ae/en/article/hszrecuq-cbuae-raises-base-rate-basis-points",
+   "where": "by 25 basis points, effective from Thursday, 17th March 2022"
+  },
+  {
+   "effective_date": "2022-05-05",
+   "rate_pct": 0.9,
+   "previous_rate_pct": 0.4,
+   "change_bp": 50,
+   "announced": "2022-05-04",
+   "level_basis": "derived from the previous level",
+   "source_title": "CBUAE raises Base Rate by 50 basis points",
+   "source_url": "https://www.wam.ae/en/article/hszrengg-cbuae-raises-base-rate-basis-points",
+   "where": "by 50 basis points, effective from Thursday, 5th May 2022"
+  },
+  {
+   "effective_date": "2022-06-16",
+   "rate_pct": 1.65,
+   "previous_rate_pct": 0.9,
+   "change_bp": 75,
+   "announced": "2022-06-15",
+   "level_basis": "derived from the previous level",
+   "source_title": "CBUAE raises the Base Rate at 75 basis points",
+   "source_url": "https://www.wam.ae/en/article/hszrexu4-cbuae-raises-the-base-rate-basis-points",
+   "where": "by 75 basis points, effective from Thursday, 16 June 2022"
+  },
+  {
+   "effective_date": "2022-07-28",
+   "rate_pct": 2.4,
+   "previous_rate_pct": 1.65,
+   "change_bp": 75,
+   "announced": "2022-07-27",
+   "level_basis": "derived from the previous level",
+   "source_title": "CBUAE raises Base Rate at 75 basis points",
+   "source_url": "https://www.wam.ae/en/article/hszrf72j-cbuae-raises-base-rate-basis-points",
+   "where": "by 75 basis points, effective from Thursday, 28th July, 2022"
+  },
+  {
+   "effective_date": "2022-09-22",
+   "rate_pct": 3.15,
+   "previous_rate_pct": 2.4,
+   "change_bp": 75,
+   "announced": "2022-09-21",
+   "level_basis": "stated",
+   "source_title": "CBUAE raises base rate at 75 basis points",
+   "source_url": "https://www.wam.ae/en/article/hszrfj76-cbuae-raises-base-rate-basis-points",
+   "where": "from 2.4% to 3.15%, effective from Thursday, 22 September 2022"
+  },
+  {
+   "effective_date": "2022-11-03",
+   "rate_pct": 3.9,
+   "previous_rate_pct": 3.15,
+   "change_bp": 75,
+   "announced": "2022-11-02",
+   "level_basis": "stated",
+   "source_title": "CBUAE raises Base Rate by 75 Basis Points",
+   "source_url": "https://www.wam.ae/en/article/hszrfsj1-cbuae-raises-base-rate-basis-points",
+   "where": "from 3.15% to 3.90%, effective from Thursday, 3 November 2022"
+  },
+  {
+   "effective_date": "2022-12-15",
+   "rate_pct": 4.4,
+   "previous_rate_pct": 3.9,
+   "change_bp": 50,
+   "announced": "2022-12-14",
+   "level_basis": "stated",
+   "source_title": "UAE raises base rate by 50 basis points",
+   "source_url": "https://www.wam.ae/en/article/hszrg3ap-uae-raises-base-rate-basis-points",
+   "where": "from 3.9% to 4.4%, effective from Thursday, 15 December 2022"
+  },
+  {
+   "effective_date": "2023-02-02",
+   "rate_pct": 4.65,
+   "previous_rate_pct": 4.4,
+   "change_bp": 25,
+   "announced": "2023-02-01",
+   "level_basis": "stated",
+   "source_title": "UAE raises base rate by 25 basis points",
+   "source_url": "https://www.wam.ae/en/article/hszrgd3r-uae-raises-base-rate-basis-points",
+   "where": "from 4.4% to 4.65%, effective from Thursday, 02 February 2023"
+  },
+  {
+   "effective_date": "2023-03-23",
+   "rate_pct": 4.9,
+   "previous_rate_pct": 4.65,
+   "change_bp": 25,
+   "announced": "2023-03-22",
+   "level_basis": "stated",
+   "source_title": "UAE raises base rate by 25 bp",
+   "source_url": "https://www.wam.ae/en/article/hszrgqi6-uae-raises-base-rate",
+   "where": "from 4.65% to 4.90%, effective from Thursday, 23 March 2023"
+  },
+  {
+   "effective_date": "2023-05-04",
+   "rate_pct": 5.15,
+   "previous_rate_pct": 4.9,
+   "change_bp": 25,
+   "announced": "2023-05-03",
+   "level_basis": "stated",
+   "source_title": "CBUAE raises base rate at 25 basis points",
+   "source_url": "https://www.wam.ae/en/article/hszrgzt5-cbuae-raises-base-rate-basis-points",
+   "where": "from 4.90 percent to 5.15 percent, effective from Thursday, 4th May 2023"
+  },
+  {
+   "effective_date": "2023-07-27",
+   "rate_pct": 5.4,
+   "previous_rate_pct": 5.15,
+   "change_bp": 25,
+   "announced": "2023-07-26",
+   "level_basis": "stated",
+   "source_title": "CBUAE raises base rate by 25 basis points",
+   "source_url": "https://www.wam.ae/en/article/hszrhkz6-cbuae-raises-base-rate-basis-points",
+   "where": "from 5.15 to 5.40 percent, effective from Thursday, 27th July, 2023"
+  },
+  {
+   "effective_date": "2024-09-19",
+   "rate_pct": 4.9,
+   "previous_rate_pct": 5.4,
+   "change_bp": -50,
+   "announced": "2024-09-18",
+   "level_basis": "stated",
+   "source_title": "CBUAE lowers Base Rate by 50 basis points",
+   "source_url": "https://www.wam.ae/en/article/b58zc6w-cbuae-lowers-base-rate-basis-points",
+   "where": "from 5.40 to 4.90 percent, effective from 19th September"
+  },
+  {
+   "effective_date": "2024-11-08",
+   "rate_pct": 4.65,
+   "previous_rate_pct": 4.9,
+   "change_bp": -25,
+   "announced": "2024-11-07",
+   "level_basis": "stated",
+   "source_title": "CBUAE lowers Base Rate by 25 basis points",
+   "source_url": "https://www.wam.ae/en/article/b62r0i3-cbuae-lowers-base-rate-basis-points",
+   "where": "from 4.90% to 4.65%, effective from Friday, 08 November"
+  },
+  {
+   "effective_date": "2024-12-19",
+   "rate_pct": 4.4,
+   "previous_rate_pct": 4.65,
+   "change_bp": -25,
+   "announced": "2024-12-18",
+   "level_basis": "stated",
+   "source_title": "CBUAE lowers interest rates by 25 basis points",
+   "source_url": "https://www.wam.ae/en/article/b6r5saw-cbuae-lowers-interest-rates-basis-points",
+   "where": "from 4.65% to 4.40%, effective from Thursday, 19 December"
+  },
+  {
+   "effective_date": "2025-09-18",
+   "rate_pct": 4.15,
+   "previous_rate_pct": 4.4,
+   "change_bp": -25,
+   "announced": "2025-09-17",
+   "level_basis": "stated",
+   "source_title": "UAE lowers interest rates by 25 basis points",
+   "source_url": "https://www.wam.ae/en/article/blr5xxc-uae-lowers-interest-rates-basis-points",
+   "where": "from 4.40% to 4.15%, effective from Thursday, 18 September"
+  },
+  {
+   "effective_date": "2025-10-30",
+   "rate_pct": 3.9,
+   "previous_rate_pct": 4.15,
+   "change_bp": -25,
+   "announced": "2025-10-29",
+   "level_basis": "stated",
+   "source_title": "UAE cuts key interest rate by 25 basis points",
+   "source_url": "https://www.wam.ae/en/article/bmg65es-uae-cuts-key-interest-rate-basis-points",
+   "where": "from 4.15% to 3.90%, effective from Thursday, 30 October"
+  },
+  {
+   "effective_date": "2025-12-11",
+   "rate_pct": 3.65,
+   "previous_rate_pct": 3.9,
+   "change_bp": -25,
+   "announced": "2025-12-10",
+   "level_basis": "stated",
+   "source_title": "UAE cuts benchmark interest rate to 3.65%",
+   "source_url": "https://www.wam.ae/en/article/bn56ctj-uae-cuts-benchmark-interest-rate-365",
+   "where": "from 3.90% to 3.65%, effective from Thursday, 11 December"
+  },
+  {
+   "effective_date": "2026-09-17",
+   "rate_pct": 3.9,
+   "previous_rate_pct": 3.65,
+   "change_bp": 25,
+   "announced": "2026-09-16",
+   "level_basis": "stated",
+   "source_title": "CBUAE raises the Base Rate by 25 basis points",
+   "source_url": "https://www.wam.ae/en/article/c29xz9m-cbuae-raises-the-base-rate-basis-points",
+   "where": "from 3.65% to 3.9%, effective from Thursday, 17 September"
+  },
+  {
+   "effective_date": "2026-12-10",
+   "rate_pct": 4.15,
+   "previous_rate_pct": 3.9,
+   "change_bp": 25,
+   "announced": "2026-12-09",
+   "level_basis": "stated",
+   "source_title": "CBUAE raises Base Rate by 25 basis points",
+   "source_url": "https://www.wam.ae/en/article/3d0njx1h-cbuae-raises-base-rate-basis-points",
+   "where": "from 3.9% to 4.15%, effective from Thursday, 10 December"
+  }
+ ]
+}

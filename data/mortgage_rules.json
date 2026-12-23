@@ -1,0 +1,78 @@
+{
+ "about": "The Central Bank of the UAE's rules that turn a rate into a loan and a payment. Each record repeats a cited record of taza-ae/dubai-property-rules (same id) and names the official text. Read again in the CBUAE Rulebook on the 'checked' date. Reference figures, not advice.",
+ "reference_repository": "https://github.com/taza-ae/dubai-property-rules",
+ "source": {
+  "id": "cbuae_mortgage_regs",
+  "title": "Regulations Regarding Mortgage Loans (Circular 31/2013), consolidated version 2 as of 8 April 2020",
+  "publisher": "Central Bank of the UAE, CBUAE Rulebook",
+  "url": "https://rulebook.centralbank.ae/en/rulebook/regulations-regarding-mortgage-loans",
+  "status_when_read": "In-Force",
+  "language": "English and Arabic"
+ },
+ "rules": [
+  {
+   "id": "cbuae.ltv",
+   "title": "Maximum loan-to-value ratio",
+   "value": [
+    {"buyer": "uae_national", "home": "first", "property_value_lte": 5000000, "ltv_max": 0.85},
+    {"buyer": "uae_national", "home": "first", "property_value_gt": 5000000, "ltv_max": 0.75},
+    {"buyer": "uae_national", "home": "second_or_investment", "ltv_max": 0.65},
+    {"buyer": "expatriate", "home": "first", "property_value_lt": 5000000, "ltv_max": 0.8},
+    {"buyer": "expatriate", "home": "first", "property_value_gt": 5000000, "ltv_max": 0.7},
+    {"buyer": "expatriate", "home": "second_or_investment", "ltv_max": 0.6},
+    {"buyer": "any", "home": "off_plan", "ltv_max": 0.5}
+   ],
+   "unit": "share of the value of the property",
+   "summary": "First home: 80% for an expatriate and 85% for a UAE national up to AED 5 million, 70% and 75% above it; second home or investment 60% and 65%; off-plan 50% for everyone.",
+   "applies_to": "Mortgage loans by banks, finance companies and other financial institutions in the UAE. The text names UAE nationals and expatriates only; it sets no separate band for non-residents.",
+   "effective_from": "2020-04-08",
+   "where": "Article (3), 2. Loan to Value Ratio (LTV)",
+   "checked": "2026-12-23",
+   "note": "For an expatriate's first home the text says 'less than AED 5 million' and 'more than AED 5 million'; exactly AED 5,000,000 is covered by neither, and the functions here apply the lower cap to it."
+  },
+  {
+   "id": "cbuae.tenor_max",
+   "title": "Maximum term of a mortgage loan",
+   "value": 25,
+   "unit": "years",
+   "summary": "A mortgage loan may run for at most 25 years.",
+   "applies_to": "All mortgage loans. The age at the last repayment is left to each lender's policy.",
+   "effective_from": "2013-12-28",
+   "where": "Article (3), 3. Maximum Term of Loan",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": "cbuae.dbr_max",
+   "title": "Maximum debt burden ratio",
+   "value": 0.5,
+   "unit": "share of gross salary and regular income",
+   "summary": "All monthly debt repayments together may take at most 50% of gross salary and regular income.",
+   "applies_to": "All mortgage loans; the cap itself is set in the Regulations Regarding Bank Loans and Other Services Offered to Individual Customers, which this text repeats.",
+   "effective_from": "2013-12-28",
+   "where": "Article (3), 1. Debt Burden Ratio (DBR)",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": "cbuae.dbr_stress_test",
+   "title": "Stress test on the debt burden ratio",
+   "value": {"min_pp": 2, "max_pp": 4},
+   "unit": "percentage points above the current rate on the loan",
+   "summary": "Lenders must test the debt burden at 2 to 4 percentage points above the loan's current rate.",
+   "applies_to": "All mortgage loans, depending on where rates are in the cycle.",
+   "effective_from": "2013-12-28",
+   "where": "Article (3), 1. Debt Burden Ratio (DBR)",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": "cbuae.income_multiple_max",
+   "title": "Maximum loan as a multiple of annual income",
+   "value": {"uae_national": 8, "expatriate": 7},
+   "unit": "years of annual income",
+   "summary": "The loan may not exceed 8 years of annual income for a UAE national and 7 years for an expatriate.",
+   "applies_to": "All mortgage loans.",
+   "effective_from": "2013-12-28",
+   "where": "Article (3), 4. Maximum Financing Amount",
+   "checked": "2026-12-23"
+  }
+ ]
+}
