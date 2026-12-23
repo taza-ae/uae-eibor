@@ -1,0 +1,22 @@
+effective_date,rate_pct,previous_rate_pct,change_bp,announced,level_basis,source_url
+2020-07-12,0.10,,,2020-07-06,derived from the next level,https://www.wam.ae/en/article/hszrak19-central-bank-launches-new-overnight-deposit
+2021-06-17,0.15,0.10,5,2021-06-17,stated,https://www.wam.ae/en/article/hszrcifi-cbuae-raises-base-rate-basis-points
+2022-03-17,0.40,0.15,25,2022-03-16,derived from the previous level,https://www.wam.ae/en/article/hszrecuq-cbuae-raises-base-rate-basis-points
+2022-05-05,0.90,0.40,50,2022-05-04,derived from the previous level,https://www.wam.ae/en/article/hszrengg-cbuae-raises-base-rate-basis-points
+2022-06-16,1.65,0.90,75,2022-06-15,derived from the previous level,https://www.wam.ae/en/article/hszrexu4-cbuae-raises-the-base-rate-basis-points
+2022-07-28,2.40,1.65,75,2022-07-27,derived from the previous level,https://www.wam.ae/en/article/hszrf72j-cbuae-raises-base-rate-basis-points
+2022-09-22,3.15,2.40,75,2022-09-21,stated,https://www.wam.ae/en/article/hszrfj76-cbuae-raises-base-rate-basis-points
+2022-11-03,3.90,3.15,75,2022-11-02,stated,https://www.wam.ae/en/article/hszrfsj1-cbuae-raises-base-rate-basis-points
+2022-12-15,4.40,3.90,50,2022-12-14,stated,https://www.wam.ae/en/article/hszrg3ap-uae-raises-base-rate-basis-points
+2023-02-02,4.65,4.40,25,2023-02-01,stated,https://www.wam.ae/en/article/hszrgd3r-uae-raises-base-rate-basis-points
+2023-03-23,4.90,4.65,25,2023-03-22,stated,https://www.wam.ae/en/article/hszrgqi6-uae-raises-base-rate
+2023-05-04,5.15,4.90,25,2023-05-03,stated,https://www.wam.ae/en/article/hszrgzt5-cbuae-raises-base-rate-basis-points
+2023-07-27,5.40,5.15,25,2023-07-26,stated,https://www.wam.ae/en/article/hszrhkz6-cbuae-raises-base-rate-basis-points
+2024-09-19,4.90,5.40,-50,2024-09-18,stated,https://www.wam.ae/en/article/b58zc6w-cbuae-lowers-base-rate-basis-points
+2024-11-08,4.65,4.90,-25,2024-11-07,stated,https://www.wam.ae/en/article/b62r0i3-cbuae-lowers-base-rate-basis-points
+2024-12-19,4.40,4.65,-25,2024-12-18,stated,https://www.wam.ae/en/article/b6r5saw-cbuae-lowers-interest-rates-basis-points
+2025-09-18,4.15,4.40,-25,2025-09-17,stated,https://www.wam.ae/en/article/blr5xxc-uae-lowers-interest-rates-basis-points
+2025-10-30,3.90,4.15,-25,2025-10-29,stated,https://www.wam.ae/en/article/bmg65es-uae-cuts-key-interest-rate-basis-points
+2025-12-11,3.65,3.90,-25,2025-12-10,stated,https://www.wam.ae/en/article/bn56ctj-uae-cuts-benchmark-interest-rate-365
+2026-09-17,3.90,3.65,25,2026-09-16,stated,https://www.wam.ae/en/article/c29xz9m-cbuae-raises-the-base-rate-basis-points
+2026-12-10,4.15,3.90,25,2026-12-09,stated,https://www.wam.ae/en/article/3d0njx1h-cbuae-raises-base-rate-basis-points

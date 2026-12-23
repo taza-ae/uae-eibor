@@ -1,0 +1,50 @@
+{
+ "daily_rows": 2106,
+ "daily_first": "2009-10-01",
+ "daily_last": "2016-12-29",
+ "monthly_rows": 87,
+ "monthly_first": "2009-10",
+ "monthly_last": "2016-12",
+ "monthly_rows_from_central_bank_files": 0,
+ "tenor_first_day": {
+  "overnight": "2013-06-25",
+  "week_1": "2009-10-01",
+  "month_1": "2009-10-01",
+  "month_2": "2009-10-01",
+  "month_3": "2009-10-01",
+  "month_6": "2009-10-01",
+  "year_1": "2009-10-01"
+ },
+ "tenor_last_day": {
+  "overnight": "2016-12-29",
+  "week_1": "2016-12-29",
+  "month_1": "2016-12-29",
+  "month_2": "2013-12-09",
+  "month_3": "2016-12-29",
+  "month_6": "2016-12-29",
+  "year_1": "2016-12-29"
+ },
+ "month_3_low": {
+  "date": "2014-12-22",
+  "rate_pct": 0.67714
+ },
+ "month_3_high": {
+  "date": "2010-07-28",
+  "rate_pct": 2.3625
+ },
+ "base_rate_changes": 21,
+ "base_rate_latest": {
+  "effective_date": "2026-12-10",
+  "rate_pct": 4.15
+ },
+ "example_one_point": {
+  "loan_aed": 1000000,
+  "term_years": 25,
+  "from_pct": 5.0,
+  "to_pct": 6.0,
+  "payment_before": 5845.9,
+  "payment_after": 6443.01,
+  "difference_per_month": 597.11,
+  "difference_pct": 10.21
+ }
+}
