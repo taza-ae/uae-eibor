@@ -1,5 +1,8 @@
 <p align="center">
-  <a href="https://taza-ae.github.io/uae-eibor/"><img src="img/cover.png" alt="EIBOR, the UAE Base Rate and what a rate move does to a home-loan payment: open history, cited rules and a calculator. By Taza, taza.ae." width="100%"></a>
+  <a href="https://taza-ae.github.io/uae-eibor/"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="img/cover-dark.png">
+    <img src="img/cover.png" alt="EIBOR, the UAE Base Rate and what a rate move does to a home-loan payment: open history, cited rules and a calculator. By Taza, taza.ae." width="100%">
+  </picture></a>
 </p>
 
 # EIBOR, the UAE Base Rate and what a rate move does to a home loan
