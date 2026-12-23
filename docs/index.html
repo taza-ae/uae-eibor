@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a one-point move in EIBOR does to a UAE home-loan payment · Taza</title>
+<meta name="description" content="A calculator for UAE home loans priced on EIBOR: the monthly payment now, after the rate moves by a point, and against the Central Bank's loan-to-value, term and debt-burden limits. With the history of EIBOR and the Base Rate.">
+<link rel="canonical" href="https://taza-ae.github.io/uae-eibor/">
+<meta property="og:title" content="What a one-point move in EIBOR does to a home-loan payment">
+<meta property="og:description" content="Type a loan, move the rate, see the payment. UAE mortgage limits and the history of EIBOR, each with its official source.">
+<meta property="og:image" content="https://raw.githubusercontent.com/taza-ae/uae-eibor/main/.github/social-preview.png">
+<style>
+:root{--bg:#f6f8fa;--card:#fff;--ink:#102a3e;--mute:#5b7183;--line:#dfe6ec;--navy:#102a52;--teal:#0a6a7e;--mint:#3fae97;--org:#e8643a;--soft:#eef4f7;--up:#b4441f;--down:#0f6f5c;--warn-bg:#fff4d6;--warn-ink:#6b4d00}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1726;--card:#11233a;--ink:#e6f0f6;--mute:#93abbd;--line:#22384f;--soft:#162c46;--teal:#7fd6c2;--up:#ff9d7a;--down:#7fd6c2;--warn-bg:#3a3010;--warn-ink:#f3dc98}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+a{color:var(--teal)}
+header{background:linear-gradient(180deg,#102a52,#094a68);color:#fff;padding:18px 16px 22px}
+.wrap{max-width:980px;margin:0 auto}main.wrap,footer.wrap{max-width:1004px}
+.mark{font-weight:800;font-size:26px;letter-spacing:-.02em;color:#fff;text-decoration:none}.mark b{color:#f47b4f;font-weight:800}
+h1{font-size:clamp(24px,5vw,36px);line-height:1.15;margin:10px 0 6px}
+.lede{color:#cfe8ee;margin:0;max-width:720px}
+.note{font-size:13px;color:#a9c7d3;margin:10px 0 0}
+main{padding:14px 12px 28px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:880px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wide{grid-column:1/-1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+h2{font-size:18px;margin:0 0 10px}
+label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+.field{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.field:focus-within{border-color:var(--teal);box-shadow:0 0 0 2px rgba(10,106,126,.18)}
+.field input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:17px;padding:10px 12px;outline:0;font-variant-numeric:tabular-nums}
+.field span{padding:0 12px;color:var(--mute);font-size:14px;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.two>div{min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+@media (prefers-color-scheme:dark){.chip[aria-pressed=true]{background:#7fd6c2;border-color:#7fd6c2;color:#0b1726}}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.warn{background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:8px 12px;font-size:14px;margin:10px 0 0}
+.big{font-size:clamp(34px,9vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.big small{font-size:16px;font-weight:600;color:var(--mute);letter-spacing:0}
+.sub{color:var(--mute);font-size:14px;margin:2px 0 12px}
+.moves{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.move{background:var(--soft);border-radius:12px;padding:12px}
+.move b{display:block;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.2}
+.move.up b{color:var(--up)}.move.down b{color:var(--down)}
+.move span{font-size:13px;color:var(--mute)}
+input[type=range]{width:100%;margin:6px 0 0;accent-color:#e8643a;height:28px}
+.slidehead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:14px;font-size:14px;color:var(--mute)}
+.slidehead b{color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;height:auto}
+.axis{font-size:11px;fill:var(--mute)}
+.halo{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round;fill:var(--ink);font-weight:600}
+.grid{stroke:var(--line);stroke-width:1}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:7px 6px;border-top:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+thead th{border-top:0;color:var(--mute);font-weight:600;font-size:13px}
+.ok{color:var(--down);font-weight:700}.over{color:var(--up);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+ul.rules{margin:0;padding-left:18px;font-size:14px}
+ul.rules li{margin:4px 0}
+footer{font-size:13px;color:var(--mute);padding:0 12px 40px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="mark" href="https://taza.ae/">taza<b>.ae</b></a>
+  <h1>What a one-point move in EIBOR does to a home-loan payment</h1>
+  <p class="lede">Most variable home loans in the UAE are priced as EIBOR plus the bank's margin. Type a loan, move the rate, and see the payment before and after, checked against the Central Bank's limits.</p>
+  <p class="note">Reference figures from public sources, not financial advice. Your bank's offer letter and the Central Bank's own pages prevail.</p>
+</div></header>
+
+<main class="wrap">
+  <section class="card" aria-labelledby="h-loan">
+    <h2 id="h-loan">The loan</h2>
+    <label for="price">Price of the home</label>
+    <div class="field"><input id="price" inputmode="numeric" autocomplete="off" value="2,000,000"><span>AED</span></div>
+    <label>Buyer</label>
+    <div class="chips" id="buyer" role="group" aria-label="Buyer">
+      <button class="chip" data-v="expatriate" aria-pressed="true">Expatriate</button>
+      <button class="chip" data-v="uae_national" aria-pressed="false">UAE national</button>
+    </div>
+    <label>Home</label>
+    <div class="chips" id="home" role="group" aria-label="Home">
+      <button class="chip" data-v="first" aria-pressed="true">First home</button>
+      <button class="chip" data-v="second_or_investment" aria-pressed="false">Second or investment</button>
+      <button class="chip" data-v="off_plan" aria-pressed="false">Off-plan</button>
+    </div>
+    <p class="hint" id="caphint"></p>
+    <label for="loan">Loan amount</label>
+    <div class="field"><input id="loan" inputmode="numeric" autocomplete="off"><span>AED</span></div>
+    <div id="loanwarn"></div>
+    <div class="two">
+      <div><label for="years">Term</label>
+        <div class="field"><input id="years" inputmode="numeric" autocomplete="off" value="25"><span>years</span></div></div>
+      <div><label for="margin">Bank's margin</label>
+        <div class="field"><input id="margin" inputmode="decimal" autocomplete="off" value="1.50"><span>%</span></div></div>
+    </div>
+    <label for="eibor">EIBOR your loan follows</label>
+    <div class="field"><input id="eibor" inputmode="decimal" autocomplete="off"><span>%</span></div>
+    <p class="hint" id="refhint"></p>
+    <div id="termwarn"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-pay" aria-live="polite">
+    <h2 id="h-pay">The payment</h2>
+    <div class="big" id="pay"></div>
+    <p class="sub" id="paysub"></p>
+    <div class="moves">
+      <div class="move up"><span>One point higher</span><b id="up"></b><span id="upsub"></span></div>
+      <div class="move down"><span>One point lower</span><b id="down"></b><span id="downsub"></span></div>
+    </div>
+    <div class="slidehead"><span>Move EIBOR by</span><b id="mvlabel"></b></div>
+    <input type="range" id="mv" min="-3" max="3" step="0.25" value="0" aria-label="Move EIBOR by, in percentage points">
+    <svg id="ladder" viewBox="0 0 520 210" role="img" aria-label="Monthly payment at each loan rate"></svg>
+    <p class="hint">The line is the payment at each loan rate for this amount and term. The dot is the rate after your move.</p>
+  </section>
+
+  <section class="card" aria-labelledby="h-lim">
+    <h2 id="h-lim">Against the Central Bank's limits</h2>
+    <label for="income">Gross monthly income (optional)</label>
+    <div class="field"><input id="income" inputmode="numeric" autocomplete="off" placeholder="for example 40,000"><span>AED</span></div>
+    <label for="debts">Other monthly debt payments</label>
+    <div class="field"><input id="debts" inputmode="numeric" autocomplete="off" value="0"><span>AED</span></div>
+    <div id="stress" style="margin-top:12px"></div>
+    <ul class="rules" id="rules" style="margin-top:12px"></ul>
+    <p class="hint">Source: <a id="rulesrc" rel="noopener">Regulations Regarding Mortgage Loans, CBUAE Rulebook</a>, through the cited records of <a href="https://github.com/taza-ae/dubai-property-rules" rel="noopener">dubai-property-rules</a>. The text names UAE nationals and expatriates; what a bank lends to a non-resident is its own policy within these caps.</p>
+  </section>
+
+  <section class="card" aria-labelledby="h-hist">
+    <h2 id="h-hist">EIBOR and the Base Rate</h2>
+    <div class="chips" id="tenor" role="group" aria-label="Tenor">
+      <button class="chip" data-v="month_1" aria-pressed="false">1 month</button>
+      <button class="chip" data-v="month_3" aria-pressed="true">3 months</button>
+      <button class="chip" data-v="month_6" aria-pressed="false">6 months</button>
+      <button class="chip" data-v="year_1" aria-pressed="false">1 year</button>
+    </div>
+    <svg id="hist" viewBox="0 0 520 240" role="img" aria-label="Monthly average of EIBOR and the Central Bank's Base Rate"></svg>
+    <div class="legend"><span><i style="background:#0a6a7e"></i>EIBOR, monthly average</span><span><i style="background:#e8643a"></i>Base Rate</span></div>
+    <p class="hint" id="histnote"></p>
+  </section>
+
+  <section class="card wide">
+    <h2>How to read it</h2>
+    <ul class="rules">
+      <li>EIBOR, the Emirates Interbank Offered Rate, is the dirham benchmark the Central Bank of the UAE publishes each business day for six tenors, from overnight to one year. A variable home loan is usually re-priced every one, three or six months at that tenor's EIBOR plus a fixed margin.</li>
+      <li>The dirham is pegged to the US dollar, so the Central Bank moves its Base Rate with the US Federal Reserve, and EIBOR follows. The chart shows both.</li>
+      <li>The payment is the standard level-payment formula on the reducing balance, re-priced on the same balance and term. Banks' day counts, floors, fees and insurance shift it; a fixed-rate period delays it.</li>
+      <li>The debt-burden limit is 50% of gross income for all debts together, and lenders must test it at 2 to 4 points above the loan's rate. The table shows both ends of that band.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Data, code and method: <a href="https://github.com/taza-ae/uae-eibor">github.com/taza-ae/uae-eibor</a> (our text and tables CC BY 4.0, code MIT). Daily fixings 2009 to 2016: Central Bank of the UAE through the <a href="https://bayanat.ae/en" rel="noopener">Bayanat Portal, UAE Open Data Platform</a>, CC BY 4.0. Base Rate: the Central Bank's announcements carried by the Emirates News Agency.</p>
+  <p>Taza is a Dubai company that makes a free map of Dubai homes and publishes open data about the city: <a href="https://taza.ae/">taza.ae</a>. Buying a home in Dubai in plain words: <a href="https://taza.ae/buy/">taza.ae/buy</a>. Source: Taza (https://taza.ae), uae-eibor.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="eibor.js"></script>
+<script>
+(function(){
+var D=window.EIBOR_DATA,E=window.UaeEibor,R=D.rules,NS="http://www.w3.org/2000/svg";
+var $=function(id){return document.getElementById(id)};
+var st={buyer:"expatriate",home:"first",tenor:"month_3",loanTouched:false};
+function num(s){var v=parseFloat(String(s).replace(/[^0-9.\-]/g,""));return isFinite(v)?v:NaN}
+function aed(x){return Math.round(x).toLocaleString("en-US")}
+function pct(x,d){return x.toFixed(d===undefined?2:d)}
+function sv(t,a,txt){var n=document.createElementNS(NS,t);for(var k in a)n.setAttribute(k,a[k]);if(txt!=null)n.textContent=txt;return n}
+function clear(n){while(n.firstChild)n.removeChild(n.firstChild)}
+function warn(box,msg){clear(box);if(msg){var d=document.createElement("div");d.className="warn";d.textContent=msg;box.appendChild(d)}}
+function group(id,key,after){
+  $(id).addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;
+    st[key]=b.getAttribute("data-v");
+    [].forEach.call($(id).querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+    after()});
+}
+function grouped(id){var el=$(id);el.addEventListener("blur",function(){var v=num(el.value);if(isFinite(v))el.value=aed(v)})}
+["price","loan","income","debts"].forEach(grouped);
+
+var ref=D.reference_fixing;
+$("eibor").value=pct(ref.rate_pct,2);
+var refDate=new Date(ref.date+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+$("refhint").innerHTML="";
+$("refhint").appendChild(document.createTextNode("Starting example: the 3-month EIBOR on "+refDate+" was "+pct(ref.rate_pct,2)+"%. Type today's rate from the "));
+var ra=document.createElement("a");ra.href=ref.url;ra.rel="noopener";ra.textContent="Central Bank's EIBOR page";$("refhint").appendChild(ra);
+$("refhint").appendChild(document.createTextNode(", and your own margin from the offer letter (1.50% here is only an example)."));
+$("rulesrc").href=D.rules_source;
+
+function capNow(){var p=num($("price").value);return isFinite(p)&&p>0?E.ltvCap(p,st.buyer,st.home,R):null}
+
+function update(){
+  var price=num($("price").value),cap=capNow();
+  if(cap!==null){
+    var mx=E.maxLoan(price,st.buyer,st.home,R);
+    $("caphint").textContent="The Central Bank's cap for this case is "+Math.round(cap*100)+"% of the value: a loan of up to AED "+aed(mx)+", so at least AED "+aed(price-mx)+" from your own money, before fees.";
+    if(!st.loanTouched)$("loan").value=aed(mx);
+  }else $("caphint").textContent="";
+  var loan=num($("loan").value),years=num($("years").value),margin=num($("margin").value),eibor=num($("eibor").value);
+  warn($("loanwarn"),cap!==null&&isFinite(loan)&&loan>price*cap+0.5?"This is above the "+Math.round(cap*100)+"% loan-to-value cap for this case.":"");
+  var maxTerm=R["cbuae.tenor_max"];
+  warn($("termwarn"),isFinite(years)&&years>maxTerm?"The Central Bank's longest term for a mortgage loan is "+maxTerm+" years.":"");
+  if(!(loan>0)||!(years>0)||!isFinite(margin)||!isFinite(eibor)){$("pay").textContent="…";$("paysub").textContent="Fill in the loan, the term, the margin and EIBOR.";return}
+  var rate=eibor+margin,mv=num($("mv").value)||0;
+  var now=E.monthlyPayment(loan,rate,years);
+  var moved=E.monthlyPayment(loan,rate+mv,years);
+  clear($("pay"));$("pay").appendChild(document.createTextNode("AED "+aed(moved)+" "));
+  var sm=document.createElement("small");sm.textContent="a month";$("pay").appendChild(sm);
+  $("paysub").textContent=(mv===0?"At a loan rate of "+pct(rate)+"% (EIBOR "+pct(eibor)+"% + "+pct(margin)+"%).":
+    "At "+pct(rate+mv)+"% after EIBOR moves "+(mv>0?"up":"down")+" "+pct(Math.abs(mv))+" points: AED "+aed(Math.abs(moved-now))+" "+(mv>0?"more":"less")+" a month than the AED "+aed(now)+" at "+pct(rate)+"%.");
+  var up=E.onePointMove(loan,rate,years,1),dn=E.onePointMove(loan,rate,years,-1);
+  $("up").textContent="+ AED "+aed(up.difference_per_month);
+  $("upsub").textContent="a month, "+pct(up.difference_pct,1)+"% more · AED "+aed(up.difference_per_year)+" a year";
+  $("down").textContent="− AED "+aed(-dn.difference_per_month);
+  $("downsub").textContent="a month, "+pct(-dn.difference_pct,1)+"% less · AED "+aed(-dn.difference_per_year)+" a year";
+  $("mvlabel").textContent=(mv>0?"+":mv<0?"−":"")+pct(Math.abs(mv))+" points";
+  ladder(loan,years,rate,mv);
+  limits(loan,years,rate);
+}
+
+function ladder(loan,years,rate,mv){
+  var s=$("ladder");clear(s);
+  var W=520,H=210,L=56,Rt=14,T=12,B=30;
+  var lo=Math.max(0,Math.floor(rate-3.5)),hi=Math.ceil(rate+3.5),pts=[];
+  for(var r=lo;r<=hi+1e-9;r+=0.25)pts.push([r,E.monthlyPayment(loan,r,years)]);
+  var ymin=pts[0][1],ymax=pts[pts.length-1][1],pad=(ymax-ymin)*0.08;ymin-=pad;ymax+=pad;
+  function x(r){return L+(r-lo)/(hi-lo)*(W-L-Rt)}function y(v){return T+(1-(v-ymin)/(ymax-ymin))*(H-T-B)}
+  for(var i=0;i<=3;i++){var v=ymin+pad+(ymax-ymin-2*pad)*i/3;
+    s.appendChild(sv("line",{x1:L,x2:W-Rt,y1:y(v),y2:y(v),class:"grid"}));
+    s.appendChild(sv("text",{x:L-6,y:y(v)+4,"text-anchor":"end",class:"axis"},aed(v)))}
+  for(var r2=lo;r2<=hi;r2++)s.appendChild(sv("text",{x:x(r2),y:H-10,"text-anchor":"middle",class:"axis"},r2+"%"));
+  s.appendChild(sv("path",{d:pts.map(function(p,i){return(i?"L":"M")+x(p[0]).toFixed(1)+" "+y(p[1]).toFixed(1)}).join(""),fill:"none",stroke:"#0a6a7e","stroke-width":2.5}));
+  var now=E.monthlyPayment(loan,rate,years),cur=Math.min(hi,Math.max(lo,rate+mv)),moved=E.monthlyPayment(loan,cur,years);
+  s.appendChild(sv("circle",{cx:x(rate),cy:y(now),r:5,fill:"var(--card)",stroke:"#0a6a7e","stroke-width":2.5}));
+  if(mv!==0){s.appendChild(sv("line",{x1:x(rate),y1:y(now),x2:x(cur),y2:y(now),stroke:"#e8643a","stroke-width":1.5,"stroke-dasharray":"4 3"}));
+    s.appendChild(sv("line",{x1:x(cur),y1:y(now),x2:x(cur),y2:y(moved),stroke:"#e8643a","stroke-width":1.5,"stroke-dasharray":"4 3"}))}
+  s.appendChild(sv("circle",{cx:x(cur),cy:y(moved),r:6,fill:"#e8643a"}));
+}
+
+function limits(loan,years,rate){
+  var box=$("stress");clear(box);
+  var income=num($("income").value),debts=num($("debts").value)||0;
+  if(income>0){
+    var rows=E.stressTest(loan,rate,years,income,debts,R),names={current:"At today's rate",stress_low:"Stress test, +2 points",stress_high:"Stress test, +4 points"};
+    var t=document.createElement("table"),h=t.createTHead().insertRow();
+    ["", "Rate", "Payment", "Debt burden"].forEach(function(x){var th=document.createElement("th");th.textContent=x;h.appendChild(th)});
+    var tb=t.createTBody();
+    rows.forEach(function(r){var tr=tb.insertRow();
+      tr.insertCell().textContent=names[r.case];tr.insertCell().textContent=pct(r.rate_pct)+"%";tr.insertCell().textContent=aed(r.payment);
+      var c=tr.insertCell();c.textContent=pct(r.share*100,1)+"%";c.className=r.within_cap?"ok":"over"});
+    box.appendChild(t);
+    var p=document.createElement("p");p.className="hint";
+    p.textContent="The cap is "+Math.round(R["cbuae.dbr_max"]*100)+"% of gross income for all debt payments together. Green is within it, red is above it.";box.appendChild(p);
+    var mult=R["cbuae.income_multiple_max"][st.buyer],lim=income*12*mult;
+    if(loan>lim){var w=document.createElement("div");w.className="warn";w.textContent="The loan is above "+mult+" years of this income (AED "+aed(lim)+"), the Central Bank's ceiling for this buyer.";box.appendChild(w)}
+  }
+  var ul=$("rules");clear(ul);
+  var cap=capNow();
+  ["Loan-to-value: "+(cap!==null?Math.round(cap*100)+"% for this case":"depends on the buyer, the home and the price")+"; first home 80% for an expatriate and 85% for a UAE national up to AED 5 million, 70% and 75% above; second home or investment 60% and 65%; off-plan 50%.",
+   "Longest term: "+R["cbuae.tenor_max"]+" years.",
+   "Debt burden: at most "+Math.round(R["cbuae.dbr_max"]*100)+"% of gross salary and regular income, tested at "+R["cbuae.dbr_stress_test"].min_pp+" to "+R["cbuae.dbr_stress_test"].max_pp+" points above the loan's rate.",
+   "Loan size: at most "+R["cbuae.income_multiple_max"].expatriate+" years of annual income for an expatriate, "+R["cbuae.income_multiple_max"].uae_national+" for a UAE national."
+  ].forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li)});
+}
+
+function hist(){
+  var s=$("hist");clear(s);
+  var W=520,H=240,L=34,Rt=10,T=10,B=26,ti=D.tenors.indexOf(st.tenor)+1;
+  var first=D.monthly[0][0],lastM=D.monthly[D.monthly.length-1][0],lastB=D.base_rate[D.base_rate.length-1][0].slice(0,7);
+  function mi(m){return(+m.slice(0,4))*12+(+m.slice(5,7))-1}
+  var m0=mi(first),m1=Math.max(mi(lastM),mi(lastB))+1;
+  var vals=D.monthly.map(function(r){return r[ti]}).filter(function(v){return v!==null}).concat(D.base_rate.map(function(b){return b[1]}));
+  var ymax=Math.ceil(Math.max.apply(null,vals)+0.3);
+  function x(m){return L+(m-m0)/(m1-m0)*(W-L-Rt)}function y(v){return T+(1-v/ymax)*(H-T-B)}
+  for(var v=0;v<=ymax;v++){s.appendChild(sv("line",{x1:L,x2:W-Rt,y1:y(v),y2:y(v),class:"grid"}));s.appendChild(sv("text",{x:L-6,y:y(v)+4,"text-anchor":"end",class:"axis"},v+"%"))}
+  for(var yr=Math.ceil(m0/12);yr*12<=m1;yr++)if(yr%2===0)s.appendChild(sv("text",{x:x(yr*12),y:H-8,"text-anchor":"middle",class:"axis"},yr));
+  var d="",pen=false,prev=null;
+  D.monthly.forEach(function(r){var m=mi(r[0]),v=r[ti];
+    if(v===null||(prev!==null&&m-prev>1))pen=false;
+    if(v!==null){d+=(pen?"L":"M")+x(m+0.5).toFixed(1)+" "+y(v).toFixed(1);pen=true;prev=m}});
+  s.appendChild(sv("path",{d:d,fill:"none",stroke:"#0a6a7e","stroke-width":2.2,"stroke-linejoin":"round"}));
+  var b="";D.base_rate.forEach(function(p,i){var dt=p[0],m=mi(dt.slice(0,7))+(+dt.slice(8,10)-1)/31;
+    b+=i?("L"+x(m).toFixed(1)+" "+y(D.base_rate[i-1][1]).toFixed(1)+"L"+x(m).toFixed(1)+" "+y(p[1]).toFixed(1)):("M"+x(m).toFixed(1)+" "+y(p[1]).toFixed(1))});
+  if(D.base_rate.length){b+="L"+x(m1).toFixed(1)+" "+y(D.base_rate[D.base_rate.length-1][1]).toFixed(1);
+    s.appendChild(sv("path",{d:b,fill:"none",stroke:"#e8643a","stroke-width":2}))}
+  var rf=D.reference_fixing,rv=rf.rates_pct&&rf.rates_pct[st.tenor];
+  if(rv!=null){var rm=mi(rf.date.slice(0,7))+(+rf.date.slice(8,10)-1)/31;
+    s.appendChild(sv("circle",{cx:x(rm),cy:y(rv),r:4.5,fill:"#0a6a7e",stroke:"var(--card)","stroke-width":1.5}));
+    s.appendChild(sv("text",{x:x(rm)-8,y:y(rv)-8,"text-anchor":"end",class:"axis halo"},"EIBOR "+pct(rv)+"%"))}
+  var gap=mi(lastM)<mi(lastB);
+  function mname(m){return new Date(m+"-01T00:00:00Z").toLocaleDateString("en-GB",{month:"long",year:"numeric",timeZone:"UTC"})}
+  $("histnote").textContent="EIBOR: monthly averages of the daily fixings, "+mname(first)+" to "+mname(lastM)+"."+(gap?" Later fixings are on the Central Bank's own site, whose terms limit reuse to personal, internal or non-commercial use, so they are not copied here; the dot is the single fixing of "+refDate+", quoted from that page. The Base Rate, which EIBOR follows, is shown from its launch in July 2020.":" Base Rate from its launch in July 2020.");
+}
+
+group("buyer","buyer",update);group("home","home",update);group("tenor","tenor",hist);
+["price","years","margin","eibor","income","debts","mv"].forEach(function(id){$(id).addEventListener("input",update)});
+$("loan").addEventListener("input",function(){st.loanTouched=true;update()});
+update();hist();
+})();
+</script>
+</body>
+</html>
