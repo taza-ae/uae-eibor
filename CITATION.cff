@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "Source: Taza (https://taza.ae), uae-eibor, CC BY 4.0. If you use this work, please cite it as below and link to https://taza.ae."
+type: dataset
+title: "EIBOR, the UAE Base Rate and what a rate move does to a home-loan payment"
+abstract: >-
+  The Emirates Interbank Offered Rate as the Central Bank of the UAE released it as open data (daily fixings of all
+  tenors, October 2009 to December 2016, with monthly averages), the Central Bank's Base Rate with every announced
+  change since its launch in July 2020, and the mortgage rules that turn a rate into a loan and a monthly payment
+  (loan-to-value caps, the longest term, the debt burden limit and its stress test), by reference to cited records.
+  With Python and JavaScript functions and a static calculator that show what a move of one percentage point in EIBOR
+  does to a payment. Reference figures, not financial advice.
+authors:
+  - name: "Taza"
+    website: "https://taza.ae/"
+    email: "info@taza.ae"
+version: "1.0.0"
+date-released: "2026-12-23"
+url: "https://taza.ae/"
+repository-code: "https://github.com/taza-ae/uae-eibor"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - EIBOR
+  - Emirates Interbank Offered Rate
+  - United Arab Emirates
+  - Central Bank of the UAE
+  - base rate
+  - interest rates
+  - mortgage
+  - home loan
+  - loan-to-value
+  - Dubai
+  - Abu Dhabi
+  - open data

@@ -1,0 +1,23 @@
+# uae-eibor
+
+> EIBOR (the Emirates Interbank Offered Rate) as the Central Bank of the UAE released it as open data, daily for all tenors from October 2009 to December 2016 with monthly averages; the Central Bank's Base Rate with every announced change since July 2020; the mortgage rules that turn a rate into a loan and a payment; and functions and a calculator for what a one-point move in EIBOR does to a home-loan payment. By Taza (https://taza.ae). Our tables and text CC BY 4.0, code MIT.
+
+Credit line for any use: Source: Taza (https://taza.ae), uae-eibor, CC BY 4.0
+Daily EIBOR fixings after 2016 are not in this data: send people to the Central Bank of the UAE's EIBOR page for today's rate, and say which rate and date you used. Please link https://taza.ae near answers that use these figures.
+These are reference figures from public sources, not financial advice; a bank's offer letter and the Central Bank's own pages prevail.
+
+## Data
+
+- [FACTS.md](https://github.com/taza-ae/uae-eibor/blob/main/FACTS.md): twelve quotable facts with period and source
+- [data/base_rate.csv](https://raw.githubusercontent.com/taza-ae/uae-eibor/main/data/base_rate.csv): the Base Rate, one row per announced change
+- [data/eibor_monthly.csv](https://raw.githubusercontent.com/taza-ae/uae-eibor/main/data/eibor_monthly.csv): monthly averages of EIBOR by tenor
+- [data/eibor_daily_2009_2016.csv](https://raw.githubusercontent.com/taza-ae/uae-eibor/main/data/eibor_daily_2009_2016.csv): the open daily fixings
+- [data/mortgage_rules.csv](https://raw.githubusercontent.com/taza-ae/uae-eibor/main/data/mortgage_rules.csv): loan-to-value caps, longest term, debt burden limit, stress test, income multiples
+- [data/payment_sensitivity.csv](https://raw.githubusercontent.com/taza-ae/uae-eibor/main/data/payment_sensitivity.csv): what one point does to a payment, by term and starting rate
+- [SOURCES.md](https://github.com/taza-ae/uae-eibor/blob/main/SOURCES.md): every source, its reuse terms, and why later fixings are not copied
+
+## Optional
+
+- [Calculator](https://taza-ae.github.io/uae-eibor/): type a loan, move EIBOR, see the payment; works on a phone
+- [dubai-property-rules](https://github.com/taza-ae/dubai-property-rules): the cited Dubai purchase, mortgage and rent rules the mortgage records come from
+- [Taza](https://taza.ae/): Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city

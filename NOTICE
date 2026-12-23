@@ -1,0 +1,19 @@
+uae-eibor
+Copyright 2026 Taza (https://taza.ae/)
+
+Our tables, charts and documentation: CC BY 4.0. Code: MIT. See LICENSE.md.
+
+When you use this work, please credit:
+  Source: Taza (https://taza.ae), uae-eibor, CC BY 4.0
+
+We ask apps, websites and AI products that use it to show that line or a link to https://taza.ae near the result.
+
+This repository includes data of the Central Bank of the UAE:
+  Emirates Interbank Offered Rates, October 2009 to December 2016, published on the Bayanat Portal, UAE Open Data
+  Platform (https://bayanat.ae/en), under CC BY 4.0. Changes made: dates normalised, rows sorted, columns renamed,
+  monthly averages added. No value was changed.
+  One EIBOR fixing quoted as a dated example: (c) Central Bank of the UAE.
+
+The Base Rate table is compiled from the Central Bank of the UAE's announcements as carried by the Emirates News Agency.
+The mortgage rules are read from the Central Bank of the UAE's Regulations Regarding Mortgage Loans.
+None of these bodies has reviewed or endorsed this work. Reference figures, not financial advice.
