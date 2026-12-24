@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.1
+
+Monthly averages corrected in the last digit.
+
+- `data/eibor_monthly.csv`: 22 averages are 0.0001 of a percentage point higher, in 13 months between December 2009
+  and January 2013 (example: the 3-month average of December 2010 is 2.1438, not 2.1437). They fell exactly halfway
+  between two values and binary arithmetic rounded them down.
+- `tools/fixings.py` now averages in exact decimal arithmetic and rounds a half up, so every Python version gives the
+  same file; `DATA-DICTIONARY.md` states the rule and a test holds four averages that end in a half.
+- `docs/data.js` and `figures/eibor-and-base-rate.svg` rebuilt from the corrected table.
+- Daily fixings, the Base Rate, the mortgage rules and the payment functions are unchanged.
+
 ## 1.0.0
 
 First release.
