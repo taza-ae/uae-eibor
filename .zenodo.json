@@ -1,7 +1,7 @@
 {
   "title": "EIBOR, the UAE Base Rate and what a rate move does to a home-loan payment",
   "upload_type": "dataset",
-  "description": "<p>The Emirates Interbank Offered Rate as the Central Bank of the UAE released it as open data (daily fixings of all tenors, October 2009 to December 2016, with monthly averages), the Central Bank's Base Rate with every announced change since its launch in July 2020, and the mortgage rules that turn a rate into a loan and a monthly payment, by reference to cited records. With Python and JavaScript functions and a static calculator that show what a move of one percentage point in EIBOR does to a payment.</p><p>Credit: Source: Taza (https://taza.ae), uae-eibor, CC BY 4.0. EIBOR fixings 2009 to 2016: Central Bank of the UAE through the Bayanat Portal, UAE Open Data Platform (https://bayanat.ae/en), CC BY 4.0. Our tables and documentation CC BY 4.0; code MIT. Reference figures, not financial advice. None of the bodies named has reviewed or endorsed this work.</p>",
+  "description": "<p>The Emirates Interbank Offered Rate as the Central Bank of the UAE released it as open data (daily fixings of all tenors, October 2009 to December 2016, with monthly averages), 38 figures of the 3-month rate stated in the bank's reports for 2017 to 2021, the Central Bank's Base Rate with every announced change since its launch in July 2020, and the mortgage rules that turn a rate into a loan and a monthly payment, each with its article. With Python and JavaScript functions and a static calculator that show what a move of one percentage point in EIBOR does to a payment.</p><p>Credit: Source: Taza (https://taza.ae), uae-eibor, CC BY 4.0. EIBOR fixings 2009 to 2016: Central Bank of the UAE through the Bayanat Portal, UAE Open Data Platform (https://bayanat.ae/en), CC BY 4.0. Our tables and documentation CC BY 4.0; code MIT. Reference figures, not financial advice. None of the bodies named has reviewed or endorsed this work.</p>",
   "creators": [
     {
       "name": "Taza"
@@ -10,7 +10,7 @@
   "license": "cc-by-4.0",
   "access_right": "open",
   "language": "eng",
-  "keywords": ["EIBOR", "Emirates Interbank Offered Rate", "United Arab Emirates", "Central Bank of the UAE", "base rate", "interest rates", "mortgage", "home loan", "loan-to-value", "Dubai", "Abu Dhabi", "open data"],
+  "keywords": ["EIBOR", "EIBOR historical data", "Emirates Interbank Offered Rate", "United Arab Emirates", "Central Bank of the UAE", "base rate", "interest rates", "mortgage", "home loan", "loan-to-value", "Dubai", "Abu Dhabi", "open data"],
   "related_identifiers": [
     {
       "identifier": "https://taza.ae/",

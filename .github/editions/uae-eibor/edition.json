@@ -3,7 +3,7 @@
   "github": "taza-ae/uae-eibor",
   "doi": "10.5281/zenodo.25594603",
   "title": "EIBOR and UAE Base Rate: History and Mortgages",
-  "subtitle": "EIBOR 2009-2016, every UAE Base Rate change, mortgage caps and payment tables",
+  "subtitle": "EIBOR historical data 2009-2016, every UAE Base Rate change, mortgage caps",
   "pretty_name": "EIBOR, the UAE Base Rate and home-loan payments",
   "licence": {
     "hf": {
@@ -15,6 +15,8 @@
   "files": [
     "data/eibor_daily_2009_2016.csv",
     "data/eibor_monthly.csv",
+    "data/eibor_3m_reported.csv",
+    "data/eibor_3m_reported.json",
     "data/base_rate.csv",
     "data/base_rate.json",
     "data/mortgage_rules.csv",
@@ -61,6 +63,10 @@
       "data_files": "data/eibor_monthly.csv"
     },
     {
+      "config_name": "eibor_3m_reported",
+      "data_files": "data/eibor_3m_reported.csv"
+    },
+    {
       "config_name": "base_rate",
       "data_files": "data/base_rate.csv"
     },
@@ -82,7 +88,7 @@
   ],
   "update_frequency": "monthly",
   "notebook_title": "UAE EIBOR and Base Rate: starter",
-  "sources": "EIBOR fixings 2009 to 2016: Central Bank of the UAE through the Bayanat Portal, UAE Open Data Platform (CC BY 4.0). Base Rate: the Central Bank's announcements as carried by the Emirates News Agency. Mortgage rules: the Central Bank's Regulations Regarding Mortgage Loans. SOURCES.md has the links and the reuse terms.",
+  "sources": "EIBOR fixings 2009 to 2016: Central Bank of the UAE through the Bayanat Portal, UAE Open Data Platform (CC BY 4.0). The 3-month rate of 2017 to 2021: the Central Bank's Quarterly Economic Reviews and Annual Reports (its Open Data Policy). Base Rate: the Central Bank's announcements as carried by the Emirates News Agency. Mortgage rules: the Central Bank's Regulations Regarding Mortgage Loans. SOURCES.md has the links and the reuse terms.",
   "credit_line": "Source: Taza (https://taza.ae), uae-eibor",
   "notebook_tags": [
     "finance",

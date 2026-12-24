@@ -26,6 +26,7 @@ def find(name):
 
 daily = pd.read_csv(find("eibor_daily_2009_2016.csv"), parse_dates=["date"])
 monthly = pd.read_csv(find("eibor_monthly.csv"))
+reported = pd.read_csv(find("eibor_3m_reported.csv"))
 base = pd.read_csv(find("base_rate.csv"), parse_dates=["effective_date"])
 print(len(daily), "daily fixings,", len(monthly), "months,", len(base), "Base Rate records")
 daily.tail(3)
@@ -41,6 +42,15 @@ ax.set_ylabel("percent a year")
 ax.set_xlabel("")
 ax.set_title("EIBOR daily fixings (Central Bank of the UAE through the Bayanat Portal, CC BY 4.0)")
 plt.show()
+
+# %% [markdown]
+# ## The 3-month EIBOR, 2017 to 2021, as the Central Bank's reports state it
+#
+# Quoted levels, not a daily series: each row names its report and page.
+
+# %%
+quarters = reported[(reported.measure == "quarter average") & (reported.preferred == "yes")]
+quarters[["period", "rate_pct", "report", "where"]]
 
 # %% [markdown]
 # ## The Base Rate since its launch

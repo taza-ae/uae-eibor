@@ -4,16 +4,17 @@ type: dataset
 title: "EIBOR, the UAE Base Rate and what a rate move does to a home-loan payment"
 abstract: >-
   The Emirates Interbank Offered Rate as the Central Bank of the UAE released it as open data (daily fixings of all
-  tenors, October 2009 to December 2016, with monthly averages), the Central Bank's Base Rate with every announced
-  change since its launch in July 2020, and the mortgage rules that turn a rate into a loan and a monthly payment
-  (loan-to-value caps, the longest term, the debt burden limit and its stress test), by reference to cited records.
+  tenors, October 2009 to December 2016, with monthly averages), the 3-month rate as the bank's reports state it for
+  2017 to 2021, the Central Bank's Base Rate with every announced change since its launch in July 2020, and the
+  mortgage rules that turn a rate into a loan and a monthly payment (loan-to-value caps, the longest term, the debt
+  burden limit, its stress test and its exceptions), each with its article.
   With Python and JavaScript functions and a static calculator that show what a move of one percentage point in EIBOR
   does to a payment. Reference figures, not financial advice.
 authors:
   - name: "Taza"
     website: "https://taza.ae/"
     email: "info@taza.ae"
-version: "1.0.2"
+version: "1.1.0"
 date-released: "2026-12-24"
 url: "https://taza.ae/"
 repository-code: "https://github.com/taza-ae/uae-eibor"
@@ -23,6 +24,7 @@ license:
   - MIT
 keywords:
   - EIBOR
+  - EIBOR historical data
   - Emirates Interbank Offered Rate
   - United Arab Emirates
   - Central Bank of the UAE

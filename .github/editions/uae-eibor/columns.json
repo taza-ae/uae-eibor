@@ -28,6 +28,22 @@
    "source": "open_data_portal_daily (averaged from the open daily file) or central_bank_yearly_file (see SOURCES.md)"
   }
  },
+ "eibor_3m_reported.csv": {
+  "description": "The 3-month EIBOR stated in the text of ten Central Bank of the UAE reports, October 2017 to December 2021: month points and quarter averages, each with its report and page. Quoted levels, not a daily series.",
+  "columns": {
+   "period": "Month (2019-06) or quarter (2019-Q2) the figure is for",
+   "measure": "start of month, middle of month, end of month, month (only the month is named) or quarter average",
+   "rate_pct": "3-month EIBOR, percent a year, with the decimals the report prints",
+   "preferred": "yes for one figure per period and measure: more decimals first, then the later report; no for the other",
+   "report": "Title of the Central Bank's report",
+   "where": "Printed page and section of the report",
+   "source_url": "Link to the report on the Central Bank's site",
+   "read": "Day the report was read"
+  }
+ },
+ "eibor_3m_reported.json": {
+  "description": "The same quoted figures grouped by report."
+ },
  "base_rate.csv": {
   "description": "The Central Bank of the UAE's Base Rate (the rate of its Overnight Deposit Facility): the launch on 12 July 2020 and every announced change, each with its announcement.",
   "columns": {
@@ -44,9 +60,9 @@
   "description": "The Base Rate table as JSON, with the title of each announcement, the phrase that states the change, and notes on how the table was put together."
  },
  "mortgage_rules.csv": {
-  "description": "Five rules of the Central Bank of the UAE's Regulations Regarding Mortgage Loans: loan-to-value caps, longest term, debt burden limit, stress test, income multiples.",
+  "description": "Seven rules of the Central Bank of the UAE's Regulations Regarding Mortgage Loans: loan-to-value caps, longest term, debt burden limit and its exception, stress test, rent left out for an investment home, income multiples.",
   "columns": {
-   "id": "Record id, the same as in taza-ae/dubai-property-rules",
+   "id": "Record id",
    "title": "Name of the rule",
    "summary": "The rule in one or two lines, in our own words",
    "value": "The rule as data: a number, or JSON with the bands by buyer, home and price",
@@ -55,7 +71,7 @@
    "where": "Article and item of the regulations",
    "source_title": "Title of the official text",
    "source_url": "Link to the official text in the CBUAE Rulebook",
-   "reference": "The repository the record is repeated from",
+   "reference": "Repository that holds the same record; empty when the rule is only here",
    "checked": "Day the official text was last read"
   }
  },

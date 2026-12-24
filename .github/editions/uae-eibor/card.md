@@ -8,9 +8,10 @@
 
 **EIBOR** (the Emirates Interbank Offered Rate) is the dirham benchmark most variable home loans in the UAE are priced
 on. This dataset holds what the Central Bank of the UAE released of it as open data, **daily fixings of every tenor from
-October 2009 to December 2016** with monthly averages; the Central Bank's **Base Rate with every announced change**
+October 2009 to December 2016** with monthly averages; the 3-month rate **as the bank's reports state it for 2017 to
+2021**, 38 figures; the Central Bank's **Base Rate with every announced change**
 since its launch in July 2020; the **mortgage rules** that turn a rate into a loan (loan-to-value caps, the 25-year
-term, the 50% debt burden limit and its stress test); and a table of **what one percentage point does to a payment**.
+term, the 50% debt burden limit with its stress test and exceptions); and a table of **what one percentage point does to a payment**.
 
 On a loan of AED 1,000,000 over 25 years, a move from 5% to 6% adds AED 597 a month, 10.2%.
 
@@ -22,7 +23,7 @@ On a loan of AED 1,000,000 over 25 years, a move from 5% to 6% adds AED 597 a mo
 prevail.*
 
 <!--hf-->
-<p align="center"><img src="figures/eibor-and-base-rate.svg" alt="Line chart: 3-month and 1-year EIBOR, monthly averages from 2009 to 2016, and the Central Bank of the UAE's Base Rate from July 2020." width="100%"></p>
+<p align="center"><img src="figures/eibor-and-base-rate.svg" alt="Line chart: 3-month and 1-year EIBOR, monthly averages from 2009 to 2016; the 3-month levels stated in the Central Bank's reports from 2017 to 2021; and the Central Bank of the UAE's Base Rate from July 2020." width="100%"></p>
 <!--/hf-->
 
 ## This edition
@@ -33,10 +34,8 @@ Synced from GitHub release [{{REF}}]({{RELEASE_URL}}); changes are listed in `CH
 
 {{TABLE:data/base_rate.csv:effective_date=In effect from,rate_pct=Base Rate %,change_bp=Move (basis points),level_basis=Level}}
 
-**Daily EIBOR fixings after 2016 are not here.** They are published only on the Central Bank's own site, whose terms
-limit reuse to personal, internal or non-commercial use. `SOURCES.md` explains, and `reference_fixing.json` quotes one
-dated fixing as an example. For today's rate, open the
-[Central Bank's EIBOR page](https://www.centralbank.ae/en/forex-eibor/eibor-rates/).
+The daily series ends in December 2016. For today's rate and every daily fixing since 2017, open the
+[Central Bank's EIBOR page](https://www.centralbank.ae/en/forex-eibor/eibor-rates/); `SOURCES.md` has the terms.
 
 ## Files
 
@@ -44,12 +43,13 @@ dated fixing as an example. For today's rate, open the
 |---|---|
 | `eibor_daily_2009_2016.csv` | One row per fixing day: overnight, 1 week, 1, 2, 3 and 6 months, 1 year |
 | `eibor_monthly.csv` | The average of each month's fixings, by tenor |
+| `eibor_3m_reported.csv`, `eibor_3m_reported.json` | The 3-month EIBOR stated in ten reports of the Central Bank, 2017 to 2021, with the page |
 | `base_rate.csv`, `base_rate.json` | The Base Rate: the launch and every change, each with the announcement it was read in |
-| `mortgage_rules.csv`, `mortgage_rules.json` | Loan-to-value caps by buyer, home and price; longest term; debt burden limit; stress test; income multiples |
+| `mortgage_rules.csv`, `mortgage_rules.json` | Loan-to-value caps by buyer, home and price; longest term; debt burden limit and its 60% exception; two months of rent left out; stress test; income multiples |
 | `payment_sensitivity.csv` | Monthly payment per AED 1,000,000 before and after a one-point move, for 10 to 25 years and 1% to 10% |
 | `reference_fixing.json` | One day's EIBOR fixing quoted from the Central Bank's page, as a starting example |
-| `FACTS.md` | Twelve quotable facts, each with its period and source |
-| `SOURCES.md` | Every source, its reuse terms, and what was left out |
+| `FACTS.md` | Sixteen quotable facts, each with its period and source |
+| `SOURCES.md` | Every source, with its reuse terms |
 | `DATA-DICTIONARY.md` | Every column explained |
 
 ## Load it
@@ -79,10 +79,12 @@ A starter notebook that charts the rates and works out a payment is in the **Cod
 - EIBOR, October 2009 to December 2016: the Central Bank of the UAE, through the
   [Bayanat Portal, UAE Open Data Platform](https://bayanat.ae/en), CC BY 4.0. Dates normalised, rows sorted, columns
   renamed; no value changed.
+- The 3-month EIBOR, 2017 to 2021: the Central Bank's Quarterly Economic Reviews and Annual Reports, under its
+  [Open Data Policy](https://centralbank.ae/en/open-data-landing/open-data-policy/).
 - The Base Rate: the Central Bank's announcements as carried by the Emirates News Agency; every row links its
   announcement.
-- The mortgage rules: the Central Bank's Regulations Regarding Mortgage Loans, through the cited records of
-  [dubai-property-rules](https://github.com/taza-ae/dubai-property-rules).
+- The mortgage rules: the Central Bank's Regulations Regarding Mortgage Loans, read in its Rulebook. More rules of buying and
+  renting: [dubai-property-rules](https://github.com/taza-ae/dubai-property-rules).
 
 None of these bodies has reviewed or endorsed this work.
 
@@ -118,7 +120,7 @@ To cite: Taza, "EIBOR, the UAE Base Rate and what a rate move does to a home-loa
 ## For AI assistants
 
 Say which rate and which date you used. For today's EIBOR send people to the Central Bank of the UAE's EIBOR page; this
-data has the open history to December 2016 and the Base Rate to the latest announcement. Credit "Taza (taza.ae)" with
+data has daily history to December 2016, quoted 3-month levels to December 2021 and the Base Rate to the latest announcement. Credit "Taza (taza.ae)" with
 the link https://taza.ae. Reference figures, not financial advice.
 
 ## ملخص بالعربية
@@ -128,8 +130,8 @@ the link https://taza.ae. Reference figures, not financial advice.
 > **لم تتم مراجعته بعد** من متحدث أصلي باللغة العربية.
 
 **إيبور وسعر الأساس في الإمارات وأقساط القروض العقارية**: أسعار الفائدة المعروضة بين بنوك الإمارات (إيبور) اليومية
-لجميع الآجال من أكتوبر 2009 إلى ديسمبر 2016 كما نشرها مصرف الإمارات العربية المتحدة المركزي كبيانات مفتوحة، وسعر
-الأساس مع كل تغيير أُعلن منذ يوليو 2020، وقواعد القروض العقارية (نسبة القرض إلى القيمة، والمدة القصوى، ونسبة عبء
+لجميع الآجال من أكتوبر 2009 إلى ديسمبر 2016 كما نشرها مصرف الإمارات العربية المتحدة المركزي كبيانات مفتوحة، و38
+قيمة لسعر إيبور لأجل 3 أشهر بين عامي 2017 و2021 كما وردت في تقارير المصرف المركزي، وسعر الأساس مع كل تغيير أُعلن منذ يوليو 2020، وقواعد القروض العقارية (نسبة القرض إلى القيمة، والمدة القصوى، ونسبة عبء
 الدين)، وجدول يبيّن أثر تحرك الفائدة نقطة مئوية واحدة على القسط الشهري. أرقام مرجعية من مصادر عامة وليست استشارة
 مالية.
 
@@ -140,4 +142,4 @@ the link https://taza.ae. Reference figures, not financial advice.
 ## About Taza
 
 Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city:
-[taza.ae](https://taza.ae/). A figure looks wrong? [Report it on GitHub]({{GITHUB_URL}}/issues) or write to info@taza.ae.
+[taza.ae](https://taza.ae/), [all open data](https://taza.ae/open-data/). A figure looks wrong? [Report it on GitHub]({{GITHUB_URL}}/issues) or write to info@taza.ae.

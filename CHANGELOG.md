@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.0
+
+EIBOR for 2017 to 2021 from the Central Bank's own reports, and two mortgage rules that were missing.
+
+- New table `data/eibor_3m_reported.csv`: 38 figures of the 3-month EIBOR, October 2017 to December 2021, each stated
+  in the text of a Quarterly Economic Review or an Annual Report of the Central Bank, with the page. Where two reports
+  differ, both figures are kept. The chart and the calculator show them.
+- New rule: at least two months' rent a year is left out of the debt burden calculation for an investment home
+  (Article 3). The calculator says so at "Second or investment", and `rent_counted` / `rentCounted` works it out.
+- New rule: up to 60% of income may go to debt payments under a guaranteed government housing programme (Article 5).
+- README: the period each series covers is in the first lines, with the file next to it.
+- The six tenors published today and the seventh of the older files (2 months, to December 2013) are explained.
+- `SOURCES.md`: a dead link to the bank's open data policy replaced; the terms of its reports added.
+- Chart: the "3-month EIBOR" label no longer sits on the line.
+- The monthly check writes its day and outcome to `data/last_check.json` and rebuilds the page after a data change.
+- Daily fixings, monthly averages, the Base Rate and the payment functions are unchanged.
+
 ## 1.0.2
 
 No change to the data, the tables or the code: the release that is archived on Zenodo, so that this work can be cited
