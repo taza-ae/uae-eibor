@@ -168,12 +168,15 @@ The data is ready for Hugging Face and Kaggle editions (`.github/editions/`), sy
 
 ## More open data from Taza
 
-- [dubai-property-rules](https://github.com/taza-ae/dubai-property-rules): Dubai purchase, mortgage and rent rules in detail, with Python and JavaScript libraries
-- [buying-in-dubai-compared](https://github.com/taza-ae/buying-in-dubai-compared): the cost of buying a home in Dubai next to other cities
-- [dubai-home-running-costs](https://github.com/taza-ae/dubai-home-running-costs): what a Dubai home costs to run each year
-- [dubai-property-law-timeline](https://github.com/taza-ae/dubai-property-law-timeline): Dubai property laws, decrees and fee changes since 2006
-- [gulf-property-rules](https://github.com/taza-ae/gulf-property-rules): the six Gulf countries side by side for a foreign buyer
-- The whole library: [github.com/taza-ae](https://github.com/taza-ae)
+- [Dubai property rules](https://github.com/taza-ae/dubai-property-rules): purchase fees, mortgage caps, rent
+  increases, Ejari and the Golden Visa as data, each with its official source
+- [Buying a home in Dubai, compared](https://github.com/taza-ae/buying-in-dubai-compared): taxes and fees to buy,
+  hold, let and sell in Dubai and eight other places, with a calculator
+- [Dubai's official price and rent indices](https://github.com/taza-ae/dubai-official-indices): the published home
+  price and rent indices in one tidy table
+- [Gulf property rules for a foreign buyer](https://github.com/taza-ae/gulf-property-rules): ownership, fees,
+  residence and home loans in six countries side by side, each with its official source
+- [All open data and tools from Taza](https://taza.ae/open-data/), also on [GitHub](https://github.com/taza-ae)
 
 Buying in Dubai in plain words: [taza.ae/buy](https://taza.ae/buy/) · the map of Dubai homes:
 [taza.ae](https://taza.ae/).
