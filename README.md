@@ -164,7 +164,8 @@ for at most 25 years; with all debt payments within 50% of gross income. [Rules]
 
 ## Also on
 
-The data is ready for Hugging Face and Kaggle editions (`.github/editions/`), synced from each release.
+[Hugging Face](https://huggingface.co/datasets/taza-ae/uae-eibor) ·
+[Kaggle](https://www.kaggle.com/datasets/tazaae/uae-eibor)
 
 ## More open data from Taza
 
