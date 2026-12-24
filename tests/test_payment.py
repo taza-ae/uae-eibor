@@ -56,6 +56,12 @@ class Rules(unittest.TestCase):
     def test_max_loan(self):
         self.assertEqual(ue.max_loan(2000000, "expatriate", "first"), 1600000)
 
+    def test_rent_counted(self):
+        for c in V["rent_counted"]:
+            self.assertEqual(ue.rent_counted(c["annual_rent"]), c["expected"])
+        with self.assertRaises(ValueError):
+            ue.rent_counted(-1)
+
     def test_debt_burden(self):
         for c in V["debt_burden"]:
             got = ue.debt_burden(c["payment"], c["income"], c["other"])

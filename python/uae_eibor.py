@@ -5,9 +5,8 @@ terms in years. The loan is a level-payment (annuity) loan with monthly payments
 interest charged on the reducing balance at one twelfth of the yearly rate each month.
 Banks' own day-count and rounding rules shift the result by a few dirhams.
 
-The caps come from the Central Bank of the UAE's Regulations Regarding Mortgage Loans, read
-through the cited records of https://github.com/taza-ae/dubai-property-rules (copied into
-data/mortgage_rules.json with their source). Reference figures, not advice.
+The caps come from the Central Bank of the UAE's Regulations Regarding Mortgage Loans
+(data/mortgage_rules.json has each rule with its article). Reference figures, not advice.
 """
 import csv
 import json
@@ -15,7 +14,7 @@ import os
 
 __all__ = [
     "monthly_payment", "loan_rate", "one_point_move", "rate_ladder", "balance_after",
-    "ltv_cap", "max_loan", "debt_burden", "stress_test", "load_rules", "load_monthly",
+    "ltv_cap", "max_loan", "debt_burden", "stress_test", "rent_counted", "load_rules", "load_monthly",
 ]
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -146,6 +145,17 @@ def stress_test(principal, rate_pct, years, monthly_income, other_debt_payments=
         row.update(debt_burden(pay, monthly_income, other_debt_payments, rules))
         out.append(row)
     return out
+
+
+def rent_counted(annual_rent, rules=None):
+    """The most a lender may count of a year's rent from an investment property in the debt burden calculation.
+
+    The Regulations ask for a deduction of at least two months' rent for empty periods; a lender may deduct more.
+    """
+    rules = rules or load_rules()
+    if annual_rent < 0:
+        raise ValueError("rent must not be negative")
+    return round(annual_rent * (12 - rules["cbuae.dbr_rent_deduction"]["value"]) / 12.0, 2)
 
 
 def load_monthly(path=None):

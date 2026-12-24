@@ -32,6 +32,10 @@
   "date": "2010-07-28",
   "rate_pct": 2.3625
  },
+ "reported_rows": 38,
+ "reported_first": "2017-10",
+ "reported_last": "2021-12",
+ "reported_reports": 10,
  "base_rate_changes": 21,
  "base_rate_latest": {
   "effective_date": "2026-12-10",

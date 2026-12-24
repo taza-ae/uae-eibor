@@ -165,5 +165,19 @@
    "share": 0.525,
    "within_cap": false
   }
+ ],
+ "rent_counted": [
+  {
+   "annual_rent": 120000,
+   "expected": 100000
+  },
+  {
+   "annual_rent": 95000,
+   "expected": 79166.67
+  },
+  {
+   "annual_rent": 0,
+   "expected": 0
+  }
  ]
 }

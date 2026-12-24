@@ -1,5 +1,5 @@
 {
- "about": "The Central Bank of the UAE's rules that turn a rate into a loan and a payment. Each record repeats a cited record of taza-ae/dubai-property-rules (same id) and names the official text. Read again in the CBUAE Rulebook on the 'checked' date. Reference figures, not advice.",
+ "about": "The Central Bank of the UAE's rules that turn a rate into a loan and a payment. Each record names its article of the official text, which was read in the CBUAE Rulebook on the 'checked' date. Records without 'read_here' have the same id in taza-ae/dubai-property-rules. Reference figures, not advice.",
  "reference_repository": "https://github.com/taza-ae/dubai-property-rules",
  "source": {
   "id": "cbuae_mortgage_regs",
@@ -73,6 +73,31 @@
    "effective_from": "2013-12-28",
    "where": "Article (3), 4. Maximum Financing Amount",
    "checked": "2026-12-23"
+  },
+  {
+   "id": "cbuae.dbr_rent_deduction",
+   "title": "Rent counted for an investment property",
+   "value": 2,
+   "unit": "months of rent a year, at least, that may not be counted",
+   "summary": "For a home bought as an investment the lender must leave at least two months' rent a year out of the debt burden calculation, to allow for empty periods.",
+   "applies_to": "Mortgage loans on property for investment. A lender may leave out more.",
+   "effective_from": "2013-12-28",
+   "where": "Article (3), 1. Debt Burden Ratio (DBR)",
+   "checked": "2026-12-24",
+   "read_here": true
+  },
+  {
+   "id": "cbuae.dbr_housing_programme",
+   "title": "Debt burden and loan-to-value under a government housing programme",
+   "value": {"buyer": "uae_national", "home": "owner_occupied", "dbr_max": 0.6, "ltv_max": 0.85, "property_value_lte": 5000000},
+   "unit": "share of gross salary and regular income; share of the value of the property",
+   "summary": "A UAE national who builds or buys a home to live in under a guaranteed local housing programme may carry debt payments of up to 60% of income, and borrow up to 85% of a home worth AED 5 million or less.",
+   "applies_to": "UAE nationals, owner-occupied homes, loans guaranteed under a local housing programme.",
+   "effective_from": "2020-04-08",
+   "where": "Article (5)",
+   "checked": "2026-12-24",
+   "read_here": true,
+   "note": "The date is that of the consolidated version that was read."
   }
  ]
 }

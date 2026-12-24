@@ -87,8 +87,15 @@
     });
   }
 
+  // The most a lender may count of a year's rent from an investment property: at least two months are left out.
+  function rentCounted(annualRent, rules) {
+    if (!(annualRent >= 0)) throw new Error('rent must not be negative');
+    return round(annualRent * (12 - rules['cbuae.dbr_rent_deduction']) / 12, 2);
+  }
+
   return {
     monthlyPayment: monthlyPayment, loanRate: loanRate, balanceAfter: balanceAfter, onePointMove: onePointMove,
-    rateLadder: rateLadder, ltvCap: ltvCap, maxLoan: maxLoan, debtBurden: debtBurden, stressTest: stressTest
+    rateLadder: rateLadder, ltvCap: ltvCap, maxLoan: maxLoan, debtBurden: debtBurden, stressTest: stressTest,
+    rentCounted: rentCounted
   };
 });

@@ -97,6 +97,103 @@ class Monthly(unittest.TestCase):
         self.assertTrue(all(r["source"] == "open_data_portal_daily" for r in self.rows if r["month"] <= "2016-12"))
 
 
+class Reported(unittest.TestCase):
+    """The 3-month EIBOR stated in the Central Bank's own reports."""
+    rows = read("eibor_3m_reported.csv")
+    MEASURES = {"start of month", "middle of month", "end of month", "month", "quarter average"}
+
+    def test_every_figure_names_its_report_and_page(self):
+        for r in self.rows:
+            self.assertTrue(r["source_url"].startswith("https://centralbank.ae/media/") and r["source_url"].endswith(".pdf"), r)
+            self.assertRegex(r["where"], r"^page \d+, section 4\.\d")
+            self.assertIn(r["measure"], self.MEASURES)
+            self.assertRegex(r["period"], r"^20(1[7-9]|2\d)-(Q[1-4]|0[1-9]|1[0-2])$")
+            self.assertEqual("Q" in r["period"], r["measure"] == "quarter average", r)
+
+    def test_one_preferred_figure_for_each_period(self):
+        keys = {(r["period"], r["measure"]) for r in self.rows}
+        preferred = [(r["period"], r["measure"]) for r in self.rows if r["preferred"] == "yes"]
+        self.assertEqual(sorted(keys), sorted(preferred))
+
+    def test_two_reports_on_one_period_agree_to_a_tenth(self):
+        by = {}
+        for r in self.rows:
+            by.setdefault((r["period"], r["measure"]), []).append(float(r["rate_pct"]))
+        for key, vals in by.items():
+            self.assertLessEqual(max(vals) - min(vals), 0.1, key)
+
+    def test_known_figures(self):
+        got = {(r["period"], r["measure"]): r["rate_pct"] for r in self.rows if r["preferred"] == "yes"}
+        self.assertEqual(got[("2017-12", "end of month")], "1.80")
+        self.assertEqual(got[("2019-Q1", "quarter average")], "2.81")
+        self.assertEqual(got[("2019-Q3", "quarter average")], "2.43")
+        self.assertEqual(got[("2020-Q2", "quarter average")], "1.05")
+        self.assertEqual(got[("2021-12", "month")], "0.39")
+
+    def test_it_stays_a_list_of_quoted_figures(self):
+        # Statements from reports, never a copy of the daily series.
+        self.assertLess(len(self.rows), 100)
+
+
+class MortgageRules(unittest.TestCase):
+    rows = {r["id"]: r for r in read("mortgage_rules.csv")}
+
+    def test_the_seven_rules(self):
+        self.assertEqual(sorted(self.rows), ["cbuae.dbr_housing_programme", "cbuae.dbr_max", "cbuae.dbr_rent_deduction",
+                                             "cbuae.dbr_stress_test", "cbuae.income_multiple_max", "cbuae.ltv",
+                                             "cbuae.tenor_max"])
+
+    def test_rent_and_housing_programme(self):
+        self.assertEqual(self.rows["cbuae.dbr_rent_deduction"]["value"], "2")
+        v = json.loads(self.rows["cbuae.dbr_housing_programme"]["value"])
+        self.assertEqual((v["dbr_max"], v["ltv_max"], v["property_value_lte"]), (0.6, 0.85, 5000000))
+        self.assertEqual(self.rows["cbuae.dbr_housing_programme"]["where"], "Article (5)")
+
+    def test_reference_only_where_the_record_exists_there(self):
+        for i in ("cbuae.dbr_rent_deduction", "cbuae.dbr_housing_programme"):
+            self.assertEqual(self.rows[i]["reference"], "")
+        self.assertTrue(self.rows["cbuae.ltv"]["reference"].endswith("/dubai-property-rules"))
+
+
+class Words(unittest.TestCase):
+    """What a reader sees first must match the files."""
+
+    def text(self, name):
+        with open(os.path.join(ROOT, name), encoding="utf-8") as f:
+            return " ".join(f.read().split())
+
+    def test_the_period_is_in_the_first_lines(self):
+        head = self.text("README.md").split("## In short")[0]
+        for phrase in ("October 2009 to December 2016", "2017 to 2021", "July 2020", "CSV"):
+            self.assertIn(phrase, head)
+
+    def test_versions_agree(self):
+        import re
+        version = re.search(r"## (\d+\.\d+\.\d+) ", self.text("CHANGELOG.md")).group(1)
+        self.assertIn('version: "%s"' % version, self.text("CITATION.cff"))
+
+    def test_columns_are_described_for_every_table(self):
+        with open(os.path.join(ROOT, ".github", "editions", "uae-eibor", "columns.json"), encoding="utf-8") as f:
+            described = json.load(f)
+        for name in sorted(os.listdir(os.path.join(ROOT, "data"))):
+            if name.endswith(".csv"):
+                with open(os.path.join(ROOT, "data", name), encoding="utf-8", newline="") as f:
+                    self.assertEqual(next(csv.reader(f)), list(described[name]["columns"]), name)
+
+
+class LastCheck(unittest.TestCase):
+    def test_a_silent_source_keeps_its_date(self):
+        import tempfile
+        import refresh
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "last_check.json")
+            refresh.record_check({"a": "no new file", "b": "no new change"}, "2027-01-04", p)
+            doc = refresh.record_check({"a": None, "b": "no new change"}, "2027-02-04", p)
+        self.assertEqual(doc["looked_on"], "2027-02-04")
+        self.assertEqual(doc["sources"]["a"]["answered_on"], "2027-01-04")
+        self.assertEqual(doc["sources"]["b"]["answered_on"], "2027-02-04")
+
+
 class BaseRate(unittest.TestCase):
     rows = read("base_rate.csv")
 

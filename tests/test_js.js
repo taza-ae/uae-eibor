@@ -19,6 +19,7 @@ assert.strictEqual(E.maxLoan(2000000, 'expatriate', 'first', rules), 1600000);
 assert.strictEqual(E.loanRate(0.5, 1.5, 2.99), 2.99);
 assert.ok(Math.abs(E.balanceAfter(1000000, 5.25, 25, 300)) < 0.01);
 assert.deepStrictEqual(E.stressTest(1600000, 6.1, 25, 40000, 0, rules).map(r => r.case), ['current', 'stress_low', 'stress_high']);
+for (const c of V.rent_counted) { assert.strictEqual(E.rentCounted(c.annual_rent, rules), c.expected); n++; }
 // the page ships the same file
 const fs = require('fs');
 assert.strictEqual(fs.readFileSync(path.join(__dirname, '..', 'docs', 'eibor.js'), 'utf8'), fs.readFileSync(path.join(__dirname, '..', 'js', 'eibor.js'), 'utf8'));

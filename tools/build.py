@@ -11,7 +11,8 @@ Sources
                            person has downloaded them. They are read for monthly averages only and
                            are never committed (see SOURCES.md for why).
   data/base_rate.json      the Base Rate, one record per announced change, kept by hand.
-  data/mortgage_rules.json the mortgage rules, kept by hand from the cited records.
+  data/mortgage_rules.json the mortgage rules, kept by hand from the official text.
+  data/eibor_3m_reported.json  the 3-month EIBOR stated in the Central Bank's own reports, kept by hand.
 """
 import csv
 import glob
@@ -83,6 +84,38 @@ def blank_thin_tenors(monthly, daily):
     return monthly
 
 
+def period_span(period, measure):
+    """First and last month of a period as month numbers, plus the point inside it (0 to 1)."""
+    y = int(period[:4])
+    if "Q" in period:
+        m = y * 12 + (int(period[-1]) - 1) * 3
+        return m, m + 3, None
+    m = y * 12 + int(period[5:7]) - 1
+    return m, m + 1, {"start of month": 0.1, "middle of month": 0.5, "month": 0.5, "end of month": 1.0}[measure]
+
+
+def reported(doc):
+    """Rows of the reported 3-month figures in time order. `preferred` marks one row for each period and measure:
+    the figure with the most decimals, and of those the one from the later report."""
+    order = ["start of month", "middle of month", "month", "end of month", "quarter average"]
+    rows = []
+    for k, rep in enumerate(doc["reports"]):
+        for f in rep["figures"]:
+            rows.append(dict(f, report=rep, k=k))
+    best = {}
+    for r in rows:
+        key = (r["period"], r["measure"])
+        rank = (len(r["rate_pct"].split(".")[1]), r["k"])
+        if key not in best or rank > best[key][0]:
+            best[key] = (rank, id(r))
+    for r in rows:
+        r["preferred"] = best[(r["period"], r["measure"])][1] == id(r)
+    rows.sort(key=lambda r: (period_span(r["period"], r["measure"])[1] if "Q" in r["period"] else
+                             period_span(r["period"], r["measure"])[0] + period_span(r["period"], r["measure"])[2],
+                             order.index(r["measure"]), r["k"]))
+    return rows
+
+
 def build():
     out = {}
 
@@ -131,6 +164,15 @@ def build():
           "" if b.get("change_bp") is None else b["change_bp"], b.get("announced", ""),
           b.get("level_basis", "stated"), b["source_url"]] for b in base])
 
+    # 4a. the 3-month EIBOR stated in the Central Bank's reports
+    with open(os.path.join(ROOT, "data", "eibor_3m_reported.json"), encoding="utf-8") as f:
+        reported_doc = json.load(f)
+    rep_rows = reported(reported_doc)
+    out["data/eibor_3m_reported.csv"] = to_csv(
+        ["period", "measure", "rate_pct", "preferred", "report", "where", "source_url", "read"],
+        [[r["period"], r["measure"], r["rate_pct"], "yes" if r["preferred"] else "no", r["report"]["title"],
+          r["report"]["where"], r["report"]["url"], reported_doc["read"]] for r in rep_rows])
+
     # 5. the mortgage rules as a flat table
     with open(os.path.join(ROOT, "data", "mortgage_rules.json"), encoding="utf-8") as f:
         rules_doc = json.load(f)
@@ -139,7 +181,7 @@ def build():
          "reference", "checked"],
         [[r["id"], r["title"], r["summary"], json.dumps(r["value"], separators=(",", ":")), r["unit"],
           r["effective_from"], r["where"], rules_doc["source"]["title"], rules_doc["source"]["url"],
-          rules_doc["reference_repository"], r["checked"]] for r in rules_doc["rules"]])
+          "" if r.get("read_here") else rules_doc["reference_repository"], r["checked"]] for r in rules_doc["rules"]])
 
     # 6. what a move of one point does: per AED 1,000,000 borrowed
     rows = []
@@ -169,6 +211,10 @@ def build():
         "tenor_last_day": {t: [r["date"] for r in daily if r[t] is not None][-1] for t in T},
         "month_3_low": {"date": lo[0], "rate_pct": lo[1]},
         "month_3_high": {"date": hi[0], "rate_pct": hi[1]},
+        "reported_rows": len(rep_rows),
+        "reported_first": min(r["period"] for r in rep_rows if "Q" not in r["period"]),
+        "reported_last": max(r["period"] for r in rep_rows if "Q" not in r["period"]),
+        "reported_reports": len(reported_doc["reports"]),
         "base_rate_changes": len(base),
         "base_rate_latest": {"effective_date": base[-1]["effective_date"], "rate_pct": base[-1]["rate_pct"]},
         "example_one_point": {"loan_aed": 1000000, "term_years": 25, "from_pct": 5.0, "to_pct": 6.0,
@@ -184,6 +230,8 @@ def build():
     page = {
         "monthly": [[m["month"]] + [m[t] for t in T] for m in monthly],
         "tenors": T,
+        "reported_3m": [list(period_span(r["period"], r["measure"])) + [float(r["rate_pct"])]
+                        for r in rep_rows if r["preferred"]],
         "base_rate": [[b["effective_date"], b["rate_pct"]] for b in base],
         "rules": {r["id"]: r["value"] for r in rules_doc["rules"]},
         "rules_source": rules_doc["source"]["url"],
@@ -197,9 +245,9 @@ def build():
 
     # 9. the charts and the quotable facts
     rules_by_id = {r["id"]: r for r in rules_doc["rules"]}
-    out["figures/eibor-and-base-rate.svg"] = report.chart_history(monthly, base, ref)
+    out["figures/eibor-and-base-rate.svg"] = report.chart_history(monthly, base, ref, page["reported_3m"])
     out["figures/one-point-move.svg"] = report.chart_move(rows)
-    out["FACTS.md"] = report.facts(summary, daily, monthly, base, rules_by_id, ref, rows)
+    out["FACTS.md"] = report.facts(summary, daily, monthly, base, rules_by_id, ref, rows, rep_rows)
     return out
 
 

@@ -36,7 +36,7 @@ def _foot(w, h, note):
         '</svg>', '']
 
 
-def chart_history(monthly, base, ref):
+def chart_history(monthly, base, ref, reported):
     """3-month and 1-year EIBOR (monthly averages) and the Base Rate on one time axis."""
     w, h, left, right, top, bottom = 1200, 630, 70, 40, 120, 80
 
@@ -54,7 +54,7 @@ def chart_history(monthly, base, ref):
         return top + (1 - v / ymax) * (h - top - bottom)
 
     out = _head(w, h, "EIBOR and the Central Bank of the UAE's Base Rate",
-                "Percent a year. EIBOR: monthly average of the daily fixings. Base Rate: each announced change.")
+                "Percent a year. Lines: monthly averages of the daily fixings. Dots and bars: levels stated in the bank's reports.")
     for v in range(0, 7):
         out.append('<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" stroke="%s"/>' % (left, w - right, y(v), y(v), LINE))
         out.append('<text x="%d" y="%.1f" font-size="14" text-anchor="end" fill="%s">%d%%</text>' % (left - 10, y(v) + 5, MUTE, v))
@@ -73,21 +73,27 @@ def chart_history(monthly, base, ref):
         d += "L%.1f %.1f" % (bx(b["effective_date"]), y(b["rate_pct"]))
     d += "L%.1f %.1f" % (x(m1), y(base[-1]["rate_pct"]))
     out.append('<path fill="none" stroke="%s" stroke-width="3" d="%s"/>' % (ORANGE, d))
+    for a, b, at, v in reported:
+        if at is None:
+            out.append('<line x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f" stroke="%s" stroke-width="7" stroke-opacity=".32"/>'
+                       % (x(a), x(b), y(v), y(v), TEAL))
+        else:
+            out.append('<circle cx="%.1f" cy="%.1f" r="4" fill="%s"/>' % (x(a + at), y(v), TEAL))
     rv = ref["rates_pct"]["month_3"]
     out.append('<circle cx="%.1f" cy="%.1f" r="6" fill="%s" stroke="#fff" stroke-width="2"/>' % (bx(ref["date"]), y(rv), TEAL))
-    last = monthly[-1]
-    gap_l, gap_r = x(mi(last["month"]) + 1), bx(base[0]["effective_date"])
     labels = [
         (x(mi("2011-06")), y(2.85), "start", MINT, "1-year EIBOR"),
-        (x(mi("2009-11")), y(1.6), "start", TEAL, "3-month EIBOR"),
+        (x(mi("2012-03")), y(0.55), "start", TEAL, "3-month EIBOR"),
         (bx("2023-07-27") - 12, y(5.4) - 10, "end", ORANGE, "Base Rate"),
-        ((gap_l + gap_r) / 2, y(3.0), "middle", MUTE, "daily fixings after 2016 are on the"),
-        ((gap_l + gap_r) / 2, y(3.0) + 20, "middle", MUTE, "Central Bank's site and not copied here"),
+        (x(mi("2018-10")), y(3.35) - 20, "middle", TEAL, "3-month EIBOR stated"),
+        (x(mi("2018-10")), y(3.35), "middle", TEAL, "in the bank's reports"),
+        (w - right, y(rv) - 34, "end", TEAL, "3-month EIBOR"),
+        (w - right, y(rv) - 14, "end", TEAL, "%.2f%%, one fixing" % rv),
     ]
     for lx, ly, anchor, colour, text in labels:
         out.append('<text x="%.1f" y="%.1f" font-size="15" font-weight="%s" text-anchor="%s" fill="%s">%s</text>'
                    % (lx, ly, "400" if colour == MUTE else "700", anchor, colour, escape(text)))
-    out += _foot(w, h, "Data: Central Bank of the UAE through the Bayanat Portal (CC BY 4.0) and its announcements; dot: one quoted 3-month fixing.")
+    out += _foot(w, h, "Data: Central Bank of the UAE: Bayanat Portal (CC BY 4.0), published reports, announcements.")
     return "\n".join(out)
 
 
@@ -113,7 +119,7 @@ def chart_move(sensitivity):
     return "\n".join(out)
 
 
-def facts(summary, daily, monthly, base, rules, ref, sensitivity):
+def facts(summary, daily, monthly, base, rules, ref, sensitivity, reported):
     """FACTS.md: short statements, each with its period and source, every number from the files."""
     ex = summary["example_one_point"]
     by_term = {str(r[0]): r for r in sensitivity if r[1] == "5.00"}
@@ -124,6 +130,11 @@ def facts(summary, daily, monthly, base, rules, ref, sensitivity):
     y1 = [(r["date"], r["year_1"]) for r in daily if r["year_1"] is not None]
     ltv = {(v["buyer"], v["home"], "gt" if "property_value_gt" in v else "le"): v["ltv_max"] for v in rules["cbuae.ltv"]["value"]}
     latest = base[-1]
+
+    def pick(period, measure):
+        return next(r["rate_pct"] for r in reported if r["preferred"] and r["period"] == period and r["measure"] == measure)
+
+    avg = {r["period"]: r["rate_pct"] for r in reported if r["preferred"] and r["measure"] == "quarter average"}
     spread = ref["rates_pct"]["month_3"] - latest["rate_pct"]
     lines = [
         "# Facts you can quote",
@@ -160,16 +171,27 @@ def facts(summary, daily, monthly, base, rules, ref, sensitivity):
         "10. The overnight tenor appears in the series from %s; the 2-month tenor was last published on %s. (`data/eibor_daily_2009_2016.csv`.)"
         % (day(summary["tenor_first_day"]["overnight"]), day(summary["tenor_last_day"]["month_2"])),
         "",
+        "## EIBOR, October 2017 to December 2021, as the Central Bank's reports state it",
+        "",
+        "11. The 3-month EIBOR averaged %s%% in the first quarter of 2019, %s%% in the last quarter of 2019 and %s%% in the third quarter of 2020. (Central Bank of the UAE, Quarterly Economic Reviews; `data/eibor_3m_reported.csv`.)"
+        % (avg["2019-Q1"], avg["2019-Q4"], avg["2020-Q3"]),
+        "12. The 3-month EIBOR was %s%% at the end of December 2017 and %s%% in December 2021. (Quarterly Economic Review, fourth quarter 2017; Annual Report 2021; `data/eibor_3m_reported.csv`.)"
+        % (pick("2017-12", "end of month"), pick("2021-12", "month")),
+        "",
         "## The rules that turn a rate into a loan",
         "",
-        "11. For a first home an expatriate may borrow up to %d%% of the value under AED 5 million and %d%% above it; a UAE national %d%% and %d%%. A second home or investment: %d%% and %d%%. Off-plan: %d%% for everyone. (Regulations Regarding Mortgage Loans, Article 3; `data/mortgage_rules.csv`.)"
+        "13. For a first home an expatriate may borrow up to %d%% of the value under AED 5 million and %d%% above it; a UAE national %d%% and %d%%. A second home or investment: %d%% and %d%%. Off-plan: %d%% for everyone. (Regulations Regarding Mortgage Loans, Article 3; `data/mortgage_rules.csv`.)"
         % (ltv[("expatriate", "first", "le")] * 100, ltv[("expatriate", "first", "gt")] * 100,
            ltv[("uae_national", "first", "le")] * 100, ltv[("uae_national", "first", "gt")] * 100,
            ltv[("expatriate", "second_or_investment", "le")] * 100, ltv[("uae_national", "second_or_investment", "le")] * 100,
            ltv[("any", "off_plan", "le")] * 100),
-        "12. A mortgage loan may run for at most %d years, and all debt payments together may take at most %d%% of gross salary and regular income, tested at %d to %d points above the loan's rate. (Same regulations; `data/mortgage_rules.csv`.)"
+        "14. A mortgage loan may run for at most %d years, and all debt payments together may take at most %d%% of gross salary and regular income, tested at %d to %d points above the loan's rate. (Same regulations; `data/mortgage_rules.csv`.)"
         % (rules["cbuae.tenor_max"]["value"], rules["cbuae.dbr_max"]["value"] * 100,
            rules["cbuae.dbr_stress_test"]["value"]["min_pp"], rules["cbuae.dbr_stress_test"]["value"]["max_pp"]),
+        "15. When the home is an investment, the lender must leave at least %d months' rent a year out of the debt burden calculation. (Same regulations, Article 3; `data/mortgage_rules.csv`.)"
+        % rules["cbuae.dbr_rent_deduction"]["value"],
+        "16. A UAE national who builds or buys a home to live in under a guaranteed local housing programme may carry debt payments of up to %d%% of income instead of %d%%. (Same regulations, Article 5; `data/mortgage_rules.csv`.)"
+        % (rules["cbuae.dbr_housing_programme"]["value"]["dbr_max"] * 100, rules["cbuae.dbr_max"]["value"] * 100),
         "",
     ]
     return "\n".join(lines)

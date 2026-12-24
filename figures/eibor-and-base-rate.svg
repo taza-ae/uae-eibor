@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
 <rect width="1200" height="630" fill="#ffffff"/>
 <text x="40" y="52" font-size="28" font-weight="700" fill="#102a3e">EIBOR and the Central Bank of the UAE's Base Rate</text>
-<text x="40" y="82" font-size="17" fill="#5b7183">Percent a year. EIBOR: monthly average of the daily fixings. Base Rate: each announced change.</text>
+<text x="40" y="82" font-size="17" fill="#5b7183">Percent a year. Lines: monthly averages of the daily fixings. Dots and bars: levels stated in the bank's reports.</text>
 <line x1="70" x2="1160" y1="550.0" y2="550.0" stroke="#dfe6ec"/>
 <text x="60" y="555.0" font-size="14" text-anchor="end" fill="#5b7183">0%</text>
 <line x1="70" x2="1160" y1="478.3" y2="478.3" stroke="#dfe6ec"/>
@@ -28,12 +28,47 @@
 <polyline fill="none" stroke="#3fae97" stroke-width="2.5" stroke-linejoin="round" points="72.6,372.7 77.9,375.6 83.2,376.7 88.4,375.7 93.7,366.5 99.0,360.6 104.2,359.7 109.5,357.6 114.8,355.3 120.0,355.4 125.3,356.5 130.6,356.4 135.8,362.3 141.1,363.9 146.4,364.3 151.6,364.8 156.9,365.5 162.1,365.7 167.4,371.3 172.7,381.7 177.9,396.9 183.2,408.0 188.5,411.2 193.7,411.8 199.0,410.6 204.3,410.5 209.5,409.4 214.8,408.2 220.1,407.7 225.3,407.6 230.6,407.6 235.9,408.1 241.1,408.5 246.4,418.1 251.7,428.6 256.9,434.0 262.2,433.5 267.5,433.5 272.7,433.5 278.0,433.8 283.3,435.6 288.5,440.9 293.8,446.8 299.1,451.7 304.3,454.2 309.6,456.6 314.9,459.2 320.1,459.6 325.4,461.7 330.7,464.2 335.9,465.1 341.2,465.4 346.4,465.6 351.7,465.6 357.0,467.3 362.2,469.7 367.5,471.3 372.8,472.9 378.0,474.1 383.3,475.5 388.6,476.8 393.8,477.2 399.1,477.2 404.4,477.2 409.6,477.5 414.9,477.5 420.2,473.7 425.4,473.5 430.7,473.1 436.0,472.1 441.2,469.8 446.5,467.3 451.8,464.7 457.0,460.0 462.3,450.5 467.6,440.3 472.8,439.1 478.1,437.1 483.4,435.9 488.6,431.2 493.9,429.3 499.2,429.9 504.4,424.1 509.7,422.0 515.0,418.6 520.2,407.8 525.5,395.5"/>
 <polyline fill="none" stroke="#0a6a7e" stroke-width="3" stroke-linejoin="round" points="72.6,408.1 77.9,411.4 83.2,414.2 88.4,412.2 93.7,397.9 99.0,388.6 104.2,386.4 109.5,385.2 114.8,382.1 120.0,382.0 125.3,382.3 130.6,382.6 135.8,393.2 141.1,396.1 146.4,396.4 151.6,396.8 156.9,397.1 162.1,397.3 167.4,401.9 172.7,413.1 177.9,433.0 183.2,441.0 188.5,444.4 193.7,444.1 199.0,443.5 204.3,442.6 209.5,441.6 214.8,440.5 220.1,439.7 225.3,439.9 230.6,439.9 235.9,440.1 241.1,440.6 246.4,446.6 251.7,454.7 256.9,456.6 262.2,456.6 267.5,456.8 272.7,456.8 278.0,456.8 283.3,457.3 288.5,466.0 293.8,472.8 299.1,480.7 304.3,484.7 309.6,486.3 314.9,488.1 320.1,488.3 325.4,490.1 330.7,491.1 335.9,491.7 341.2,491.7 346.4,491.7 351.7,492.0 357.0,495.4 362.2,497.2 367.5,497.6 372.8,498.8 378.0,498.6 383.3,499.0 388.6,500.4 393.8,500.9 399.1,501.1 404.4,501.5 409.6,500.6 414.9,499.8 420.2,497.2 425.4,497.1 430.7,496.7 436.0,495.9 441.2,492.9 446.5,491.0 451.8,490.1 457.0,487.4 462.3,478.1 467.6,474.4 472.8,475.5 478.1,476.4 483.4,475.7 488.6,472.5 493.9,469.4 499.2,469.1 504.4,465.6 509.7,462.0 515.0,458.7 520.2,452.5 525.5,450.0"/>
 <path fill="none" stroke="#e8643a" stroke-width="3" d="M751.1 542.8L809.9 542.8L809.9 539.2L857.3 539.2L857.3 521.3L865.8 521.3L865.8 485.5L872.9 485.5L872.9 431.8L880.2 431.8L880.2 378.0L889.8 378.0L889.8 324.2L897.1 324.2L897.1 270.5L904.4 270.5L904.4 234.7L912.7 234.7L912.7 216.8L921.5 216.8L921.5 198.8L928.8 198.8L928.8 180.9L943.3 180.9L943.3 163.0L1015.6 163.0L1015.6 198.8L1024.3 198.8L1024.3 216.8L1031.4 216.8L1031.4 234.7L1078.6 234.7L1078.6 252.6L1085.9 252.6L1085.9 270.5L1093.2 270.5L1093.2 288.4L1141.7 288.4L1141.7 270.5L1156.3 270.5L1156.3 252.6L1160.0 252.6"/>
+<circle cx="578.1" cy="438.2" r="4" fill="#0a6a7e"/>
+<circle cx="586.0" cy="431.8" r="4" fill="#0a6a7e"/>
+<circle cx="591.3" cy="421.0" r="4" fill="#0a6a7e"/>
+<circle cx="607.1" cy="385.2" r="4" fill="#0a6a7e"/>
+<circle cx="612.4" cy="378.0" r="4" fill="#0a6a7e"/>
+<circle cx="617.6" cy="370.8" r="4" fill="#0a6a7e"/>
+<circle cx="622.9" cy="378.0" r="4" fill="#0a6a7e"/>
+<circle cx="655.0" cy="349.3" r="4" fill="#0a6a7e"/>
+<circle cx="660.3" cy="356.5" r="4" fill="#0a6a7e"/>
+<circle cx="670.3" cy="349.3" r="4" fill="#0a6a7e"/>
+<line x1="654.5" x2="670.3" y1="348.6" y2="348.6" stroke="#0a6a7e" stroke-width="7" stroke-opacity=".32"/>
+<circle cx="670.8" cy="344.3" r="4" fill="#0a6a7e"/>
+<circle cx="676.1" cy="350.0" r="4" fill="#0a6a7e"/>
+<circle cx="681.3" cy="359.4" r="4" fill="#0a6a7e"/>
+<circle cx="686.1" cy="362.9" r="4" fill="#0a6a7e"/>
+<line x1="670.3" x2="686.1" y1="353.6" y2="353.6" stroke="#0a6a7e" stroke-width="7" stroke-opacity=".32"/>
+<circle cx="691.4" cy="373.7" r="4" fill="#0a6a7e"/>
+<circle cx="699.3" cy="385.2" r="4" fill="#0a6a7e"/>
+<circle cx="701.9" cy="380.9" r="4" fill="#0a6a7e"/>
+<line x1="686.1" x2="701.9" y1="375.9" y2="375.9" stroke="#0a6a7e" stroke-width="7" stroke-opacity=".32"/>
+<circle cx="704.5" cy="385.2" r="4" fill="#0a6a7e"/>
+<circle cx="717.7" cy="392.3" r="4" fill="#0a6a7e"/>
+<line x1="701.9" x2="717.7" y1="394.5" y2="394.5" stroke="#0a6a7e" stroke-width="7" stroke-opacity=".32"/>
+<circle cx="733.5" cy="433.9" r="4" fill="#0a6a7e"/>
+<line x1="717.7" x2="733.5" y1="422.4" y2="422.4" stroke="#0a6a7e" stroke-width="7" stroke-opacity=".32"/>
+<circle cx="749.3" cy="495.5" r="4" fill="#0a6a7e"/>
+<line x1="733.5" x2="749.3" y1="474.8" y2="474.8" stroke="#0a6a7e" stroke-width="7" stroke-opacity=".32"/>
+<circle cx="762.4" cy="521.3" r="4" fill="#0a6a7e"/>
+<circle cx="765.1" cy="514.2" r="4" fill="#0a6a7e"/>
+<line x1="749.3" x2="765.1" y1="514.2" y2="514.2" stroke="#0a6a7e" stroke-width="7" stroke-opacity=".32"/>
+<circle cx="778.2" cy="520.6" r="4" fill="#0a6a7e"/>
+<circle cx="780.9" cy="521.3" r="4" fill="#0a6a7e"/>
+<circle cx="841.4" cy="522.0" r="4" fill="#0a6a7e"/>
 <circle cx="1158.5" cy="220.0" r="6" fill="#0a6a7e" stroke="#fff" stroke-width="2"/>
 <text x="175.3" y="345.8" font-size="15" font-weight="700" text-anchor="start" fill="#3fae97">1-year EIBOR</text>
-<text x="75.3" y="435.3" font-size="15" font-weight="700" text-anchor="start" fill="#0a6a7e">3-month EIBOR</text>
+<text x="222.7" y="510.6" font-size="15" font-weight="700" text-anchor="start" fill="#0a6a7e">3-month EIBOR</text>
 <text x="931.3" y="153.0" font-size="15" font-weight="700" text-anchor="end" fill="#e8643a">Base Rate</text>
-<text x="639.6" y="335.0" font-size="15" font-weight="400" text-anchor="middle" fill="#5b7183">daily fixings after 2016 are on the</text>
-<text x="639.6" y="355.0" font-size="15" font-weight="400" text-anchor="middle" fill="#5b7183">Central Bank's site and not copied here</text>
-<text x="40" y="608" font-size="14" fill="#5b7183">Data: Central Bank of the UAE through the Bayanat Portal (CC BY 4.0) and its announcements; dot: one quoted 3-month fixing.</text>
+<text x="638.7" y="289.9" font-size="15" font-weight="700" text-anchor="middle" fill="#0a6a7e">3-month EIBOR stated</text>
+<text x="638.7" y="309.9" font-size="15" font-weight="700" text-anchor="middle" fill="#0a6a7e">in the bank's reports</text>
+<text x="1160.0" y="186.0" font-size="15" font-weight="700" text-anchor="end" fill="#0a6a7e">3-month EIBOR</text>
+<text x="1160.0" y="206.0" font-size="15" font-weight="700" text-anchor="end" fill="#0a6a7e">4.60%, one fixing</text>
+<text x="40" y="608" font-size="14" fill="#5b7183">Data: Central Bank of the UAE: Bayanat Portal (CC BY 4.0), published reports, announcements.</text>
 <text x="1160" y="608" font-size="14" font-weight="700" text-anchor="end" fill="#102a52">Source: Taza (taza.ae), uae-eibor</text>
 </svg>

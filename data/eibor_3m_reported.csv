@@ -1,0 +1,39 @@
+period,measure,rate_pct,preferred,report,where,source_url,read
+2017-10,month,1.56,yes,"Quarterly Economic Review, fourth quarter 2017","page 42, section 4.6.a",https://centralbank.ae/media/2nagjt5t/cbqrterrev_q42017_en.pdf,2026-12-24
+2017-11,end of month,1.65,yes,"Quarterly Economic Review, fourth quarter 2017","page 42, section 4.6.a",https://centralbank.ae/media/2nagjt5t/cbqrterrev_q42017_en.pdf,2026-12-24
+2017-12,end of month,1.80,yes,"Quarterly Economic Review, fourth quarter 2017","page 42, section 4.6.a",https://centralbank.ae/media/2nagjt5t/cbqrterrev_q42017_en.pdf,2026-12-24
+2018-03,end of month,2.3,yes,"Quarterly Economic Review, second quarter 2018","page 44, section 4.6",https://centralbank.ae/media/4zqbshdz/cbqrterrev_q22018_en.pdf,2026-12-24
+2018-04,end of month,2.4,yes,"Quarterly Economic Review, second quarter 2018","page 44, section 4.6",https://centralbank.ae/media/4zqbshdz/cbqrterrev_q22018_en.pdf,2026-12-24
+2018-05,end of month,2.5,yes,"Quarterly Economic Review, second quarter 2018","page 44, section 4.6",https://centralbank.ae/media/4zqbshdz/cbqrterrev_q22018_en.pdf,2026-12-24
+2018-06,end of month,2.4,yes,"Quarterly Economic Review, second quarter 2018","page 44, section 4.6",https://centralbank.ae/media/4zqbshdz/cbqrterrev_q22018_en.pdf,2026-12-24
+2019-01,start of month,2.8,yes,"Quarterly Economic Review, first quarter 2019","page 45, section 4.6.a",https://centralbank.ae/media/sy4d1wpu/qer-2019-q1-12062019-final-clean.pdf,2026-12-24
+2019-02,start of month,2.7,yes,"Quarterly Economic Review, first quarter 2019","page 45, section 4.6.a",https://centralbank.ae/media/sy4d1wpu/qer-2019-q1-12062019-final-clean.pdf,2026-12-24
+2019-03,end of month,2.8,yes,"Quarterly Economic Review, first quarter 2019","page 45, section 4.6.a",https://centralbank.ae/media/sy4d1wpu/qer-2019-q1-12062019-final-clean.pdf,2026-12-24
+2019-Q1,quarter average,2.81,yes,"Quarterly Economic Review, second quarter 2019","page 47, section 4.6.a",https://centralbank.ae/media/cudgqkpt/qer-q2-2019-english.pdf,2026-12-24
+2019-04,start of month,2.87,yes,"Quarterly Economic Review, second quarter 2019","page 47, section 4.6.a",https://centralbank.ae/media/cudgqkpt/qer-q2-2019-english.pdf,2026-12-24
+2019-05,start of month,2.79,yes,"Quarterly Economic Review, second quarter 2019","page 47, section 4.6.a",https://centralbank.ae/media/cudgqkpt/qer-q2-2019-english.pdf,2026-12-24
+2019-06,start of month,2.66,yes,"Quarterly Economic Review, second quarter 2019","page 47, section 4.6.a",https://centralbank.ae/media/cudgqkpt/qer-q2-2019-english.pdf,2026-12-24
+2019-06,end of month,2.58,no,"Quarterly Economic Review, second quarter 2019","page 47, section 4.6.a",https://centralbank.ae/media/cudgqkpt/qer-q2-2019-english.pdf,2026-12-24
+2019-06,end of month,2.61,yes,"Quarterly Economic Review, third quarter 2019","page 48, section 4.6.a",https://centralbank.ae/media/awlox5cp/qer-q3-2019-for-posting-november-27.pdf,2026-12-24
+2019-Q2,quarter average,2.75,no,"Quarterly Economic Review, second quarter 2019","page 47, section 4.6.a",https://centralbank.ae/media/cudgqkpt/qer-q2-2019-english.pdf,2026-12-24
+2019-Q2,quarter average,2.74,yes,"Quarterly Economic Review, third quarter 2019","page 48, section 4.6.a",https://centralbank.ae/media/awlox5cp/qer-q3-2019-for-posting-november-27.pdf,2026-12-24
+2019-07,end of month,2.46,yes,"Quarterly Economic Review, third quarter 2019","page 48, section 4.6.a",https://centralbank.ae/media/awlox5cp/qer-q3-2019-for-posting-november-27.pdf,2026-12-24
+2019-09,middle of month,2.30,yes,"Quarterly Economic Review, third quarter 2019","page 48, section 4.6.a",https://centralbank.ae/media/awlox5cp/qer-q3-2019-for-posting-november-27.pdf,2026-12-24
+2019-09,end of month,2.36,yes,"Quarterly Economic Review, third quarter 2019","page 48, section 4.6.a",https://centralbank.ae/media/awlox5cp/qer-q3-2019-for-posting-november-27.pdf,2026-12-24
+2019-Q3,quarter average,2.41,no,"Quarterly Economic Review, third quarter 2019","page 48, section 4.6.a",https://centralbank.ae/media/awlox5cp/qer-q3-2019-for-posting-november-27.pdf,2026-12-24
+2019-Q3,quarter average,2.43,yes,"Quarterly Economic Review, fourth quarter 2019","page 42, section 4.6.a",https://centralbank.ae/media/4x2ihntw/q4-english-version-february-2019.pdf,2026-12-24
+2019-10,middle of month,2.30,yes,"Quarterly Economic Review, fourth quarter 2019","page 42, section 4.6.a",https://centralbank.ae/media/4x2ihntw/q4-english-version-february-2019.pdf,2026-12-24
+2019-12,end of month,2.2,yes,Annual Report 2020,"page 33, section 4.1.a",https://centralbank.ae/media/dqekezdp/cbuae-annual-report-2020.pdf,2026-12-24
+2019-Q4,quarter average,2.17,yes,"Quarterly Economic Review, fourth quarter 2019","page 42, section 4.6.a",https://centralbank.ae/media/4x2ihntw/q4-english-version-february-2019.pdf,2026-12-24
+2020-03,end of month,1.62,yes,"Quarterly Economic Review, second quarter 2020","page 18, section 4.1.a",https://centralbank.ae/media/fkgp2gqg/quarterly-review-of-the-central-bank-of-the-uae-q2-2020.pdf,2026-12-24
+2020-Q1,quarter average,1.78,yes,"Quarterly Economic Review, second quarter 2020","page 18, section 4.1.a",https://centralbank.ae/media/fkgp2gqg/quarterly-review-of-the-central-bank-of-the-uae-q2-2020.pdf,2026-12-24
+2020-06,end of month,0.76,yes,"Quarterly Economic Review, second quarter 2020","page 18, section 4.1.a",https://centralbank.ae/media/fkgp2gqg/quarterly-review-of-the-central-bank-of-the-uae-q2-2020.pdf,2026-12-24
+2020-06,end of month,0.7,no,"Quarterly Economic Review, third quarter 2020","page 21, section 4.1.a",https://centralbank.ae/media/nw0f30wp/quarterly-review-of-the-central-bank-of-the-uae-q3-2020.pdf,2026-12-24
+2020-Q2,quarter average,1.05,yes,"Quarterly Economic Review, second quarter 2020","page 18, section 4.1.a",https://centralbank.ae/media/fkgp2gqg/quarterly-review-of-the-central-bank-of-the-uae-q2-2020.pdf,2026-12-24
+2020-Q2,quarter average,1.1,no,"Quarterly Economic Review, third quarter 2020","page 21, section 4.1.a",https://centralbank.ae/media/nw0f30wp/quarterly-review-of-the-central-bank-of-the-uae-q3-2020.pdf,2026-12-24
+2020-09,middle of month,0.4,yes,"Quarterly Economic Review, third quarter 2020","page 21, section 4.1.a",https://centralbank.ae/media/nw0f30wp/quarterly-review-of-the-central-bank-of-the-uae-q3-2020.pdf,2026-12-24
+2020-09,end of month,0.5,yes,"Quarterly Economic Review, third quarter 2020","page 21, section 4.1.a",https://centralbank.ae/media/nw0f30wp/quarterly-review-of-the-central-bank-of-the-uae-q3-2020.pdf,2026-12-24
+2020-Q3,quarter average,0.5,yes,"Quarterly Economic Review, third quarter 2020","page 21, section 4.1.a",https://centralbank.ae/media/nw0f30wp/quarterly-review-of-the-central-bank-of-the-uae-q3-2020.pdf,2026-12-24
+2020-12,month,0.41,yes,Annual Report 2021,"page 36, section 4.2.1",https://centralbank.ae/media/gizhn4zk/cbuae-annual-report-2021.pdf,2026-12-24
+2020-12,end of month,0.4,yes,Annual Report 2020,"page 33, section 4.1.a",https://centralbank.ae/media/dqekezdp/cbuae-annual-report-2020.pdf,2026-12-24
+2021-12,month,0.39,yes,Annual Report 2021,"page 36, section 4.2.1",https://centralbank.ae/media/gizhn4zk/cbuae-annual-report-2021.pdf,2026-12-24
