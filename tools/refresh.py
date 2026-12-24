@@ -10,6 +10,8 @@
    reuse to personal, internal or non-commercial use, so this script only notes whether the page
    answered. It never pretends to be a browser. See SOURCES.md and incoming/README.md.
 
+The day and the outcome go to data/last_check.json; a source that did not answer keeps its earlier date.
+
 Prints a short report in Markdown (the workflow puts it in the job summary and in an issue).
 Exit code 0 always; "changed=true" is written to $GITHUB_OUTPUT when files changed and
 "attention=true" when a person should look.
@@ -31,6 +33,7 @@ DATASET = "https://bayanat.ae/en/Datasets/Dataset-info?id=KtJDCeyeZfa_Gvt0Z-BgpH
 DOWNLOAD = "https://bayanat.ae/api/DatasetResources/DownloadSingle?resourceID=%s&lang=en"
 BANK_PAGE = "https://www.centralbank.ae/en/forex-eibor/eibor-rates/"
 NEWS_SITEMAP = "https://www.wam.ae/sitemap/news/en/%04d/%02d/english.xml"
+LAST_CHECK = os.path.join(ROOT, "data", "last_check.json")
 MANIFEST = os.path.join(ROOT, "sources", "bayanat", "manifest.json")
 
 
@@ -53,6 +56,21 @@ def slug(name):
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
+def record_check(results, today, path=LAST_CHECK):
+    """Write what each source showed. `results` maps a source to its outcome, or to None when it did not answer."""
+    doc = {"looked_on": today, "sources": {}}
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            doc["sources"] = json.load(f)["sources"]
+    for name, result in results.items():
+        if result is not None:
+            doc["sources"][name] = {"answered_on": today, "result": result}
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(doc, f, indent=1, sort_keys=True)
+        f.write("\n")
+    return doc
+
+
 def base_rate_news(known_urls, today=None):
     """Announcement links about the Base Rate in this month's and last month's news sitemaps."""
     y, m = (today or time.gmtime())[:2]
@@ -73,6 +91,7 @@ def base_rate_news(known_urls, today=None):
 
 def main():
     report, changed, attention = [], False, False
+    seen = {"open_data_portal": None, "base_rate_announcements": None}
     with open(MANIFEST, encoding="utf-8") as f:
         manifest = json.load(f)
     known = {r["file_id"]: r for r in manifest["resources"]}
@@ -85,6 +104,7 @@ def main():
             item = json.loads(html.unescape(m.group(1)))
             found.append({"token": item["ID"], "file_id": item["FileID"], "name": item["NameEN"]})
         if not found:
+            attention = True
             report.append("- Open data portal: the dataset page no longer lists its files in the form this script reads. Look at it by hand: %s" % DATASET)
         for res in found:
             time.sleep(10)  # the portal's robots.txt asks for ten seconds between requests
@@ -108,6 +128,8 @@ def main():
                 "changed file" if old else "new file", res["name"], len(body),
                 "Rebuilt." if old else "A person must add it to tools/build.py and check its licence line."))
             attention = attention or not old
+        if found:
+            seen["open_data_portal"] = "a new or changed file" if changed else "no new file"
     except Exception as e:
         report.append("- Open data portal: could not be read (%s: %s). Nothing changed." % (type(e).__name__, e))
 
@@ -129,6 +151,7 @@ def main():
             report.append("- Base Rate: kept unchanged, no record needed: %s" % loc)
         if not new:
             report.append("- Base Rate: no new change announced; the table ends on %s at %.2f%%." % (base[-1]["effective_date"], base[-1]["rate_pct"]))
+        seen["base_rate_announcements"] = "an announcement to read" if new else "no new change"
     except Exception as e:
         report.append("- Base Rate: the news sitemap could not be read (%s: %s)." % (type(e).__name__, e))
 
@@ -142,6 +165,7 @@ def main():
         last = f.read().strip().splitlines()[-1].split(",")[0]
     report.append("- Monthly averages in the repository run to **%s**." % last)
 
+    record_check(seen, time.strftime("%Y-%m-%d", time.gmtime()))
     print("\n".join(report))
     out = os.environ.get("GITHUB_OUTPUT")
     if out:

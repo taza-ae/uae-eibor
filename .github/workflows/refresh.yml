@@ -1,7 +1,8 @@
 # Once a month: looks at the UAE open data portal for a new or changed EIBOR file and at the news agency's sitemap
 # for a Base Rate announcement that is not in the table yet. A changed open file is rebuilt, tested and committed;
 # anything that needs a person becomes one issue. The Central Bank's own site is not scraped: the run only notes
-# whether its page answered (see SOURCES.md).
+# whether its page answered (see SOURCES.md). Every run commits the day and the outcome to data/last_check.json, so a
+# reader can see how fresh the look is.
 name: refresh
 on:
   schedule:
@@ -10,6 +11,7 @@ on:
 permissions:
   contents: write
   issues: write
+  pages: write
 concurrency:
   group: refresh
   cancel-in-progress: false
@@ -25,19 +27,33 @@ jobs:
       - name: Look for anything new
         id: look
         run: |
+          set -o pipefail
           python3 tools/refresh.py | tee report.md
           cat report.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Test and commit the rebuilt data
+      - name: Test the rebuilt data
         if: steps.look.outputs.changed == 'true'
         run: |
           python3 -m unittest discover -s tests
-          if [ -n "$(git status --porcelain sources data docs figures FACTS.md)" ]; then
-            git config user.name "Taza"
-            git config user.email "info@taza.ae"
-            git add sources data docs figures FACTS.md
+          node tests/test_js.js
+      - name: Commit
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANGED: ${{ steps.look.outputs.changed }}
+        run: |
+          git config user.name "Taza"
+          git config user.email "info@taza.ae"
+          git add sources data docs figures FACTS.md
+          git diff --cached --quiet && exit 0
+          if [ "$CHANGED" = true ]; then
             git commit -m "Refresh the open EIBOR file and rebuild"
-            git push
+          else
+            git commit -m "Record the monthly look at the sources"
           fi
+          git pull --rebase origin main
+          git push
+          # a push made with the job's own token does not rebuild GitHub Pages
+          if [ "$CHANGED" = true ]; then gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"; fi
       - name: Open or update the issue
         if: steps.look.outputs.attention == 'true'
         env:
