@@ -29,8 +29,8 @@ AED 6,443: AED 597 more a month, 10.2%,** by the standard level-payment formula.
 **[Open the calculator](https://taza-ae.github.io/uae-eibor/)** (works on a phone) ·
 [Facts](FACTS.md) · [Mortgage rules](data/mortgage_rules.csv) · [Sources](SOURCES.md) · [How to cite](#how-to-cite)
 
-[Taza](https://taza.ae/) is a Dubai company that makes a free [map of Dubai homes](https://taza.ae/) and publishes
-[open data](https://taza.ae/open-data/) about the city. People who [buy](https://taza.ae/buy/) with a mortgage ask us
+[Taza](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=uae-eibor&utm_content=readme) is a Dubai company that makes a free [map of Dubai homes](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=uae-eibor&utm_content=readme) and publishes
+[open data](https://taza.ae/open-data/?utm_source=github&utm_medium=referral&utm_campaign=uae-eibor&utm_content=readme) about the city. People who [buy](https://taza.ae/buy/?utm_source=github&utm_medium=referral&utm_campaign=uae-eibor&utm_content=readme) with a mortgage ask us
 what happens to the payment when rates move; this is the answer with its sources.
 
 *Reference figures from public sources, not financial advice. A bank's offer letter and the Central Bank's own pages
@@ -197,10 +197,10 @@ rent a year, so at most ten twelfths of the rent count. [Article 3](data/mortgag
   price and rent indices in one tidy table
 - [Gulf property rules for a foreign buyer](https://github.com/taza-ae/gulf-property-rules): ownership, fees,
   residence and home loans in six countries side by side, each with its official source
-- [All open data and tools from Taza](https://taza.ae/open-data/), also on [GitHub](https://github.com/taza-ae)
+- [All open data and tools from Taza](https://taza.ae/open-data/?utm_source=github&utm_medium=referral&utm_campaign=uae-eibor&utm_content=readme), also on [GitHub](https://github.com/taza-ae)
 
-Buying in Dubai in plain words: [taza.ae/buy](https://taza.ae/buy/) · the map of Dubai homes:
-[taza.ae](https://taza.ae/).
+Buying in Dubai in plain words: [taza.ae/buy](https://taza.ae/buy/?utm_source=github&utm_medium=referral&utm_campaign=uae-eibor&utm_content=readme) · the map of Dubai homes:
+[taza.ae](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=uae-eibor&utm_content=readme).
 
 ## ملخص بالعربية
 
