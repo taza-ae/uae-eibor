@@ -1,5 +1,7 @@
 <!--hf-->
 <p align="center"><a href="https://github.com/taza-ae/uae-eibor"><img src="img/cover.png" alt="EIBOR, the UAE Base Rate and what a rate move does to a home-loan payment. By Taza." width="100%"></a></p>
+
+[![DOI](https://zenodo.org/badge/DOI/{{DOI}}.svg)](https://doi.org/{{DOI}})
 <!--/hf-->
 
 # EIBOR, the UAE Base Rate and home-loan payments
@@ -13,6 +15,7 @@ term, the 50% debt burden limit and its stress test); and a table of **what one 
 On a loan of AED 1,000,000 over 25 years, a move from 5% to 6% adds AED 597 a month, 10.2%.
 
 **[Calculator](https://taza-ae.github.io/uae-eibor/)** · [GitHub]({{GITHUB_URL}}) (Python and JavaScript functions, tests) ·
+[DOI {{DOI}}](https://doi.org/{{DOI}}) ·
 <!--hf-->[Kaggle edition](https://www.kaggle.com/datasets/{{KAGGLE_ID}}/uae-eibor)<!--/hf--><!--kaggle-->[Hugging Face edition](https://huggingface.co/datasets/{{HF_ID}}/uae-eibor)<!--/kaggle-->
 
 *Reference figures from public sources, not financial advice. A bank's offer letter and the Central Bank's own pages
@@ -97,6 +100,20 @@ None of these bodies has reviewed or endorsed this work.
 
 Apps, websites and AI products that use these figures: please show that line or a link to https://taza.ae near the
 result.
+
+To cite: Taza, "EIBOR, the UAE Base Rate and what a rate move does to a home-loan payment",
+{{GITHUB_URL}}, doi:{{DOI}}.
+
+```bibtex
+@misc{taza_uae_eibor,
+  author       = {{Taza}},
+  title        = {EIBOR, the UAE Base Rate and what a rate move does to a home-loan payment},
+  year         = {2026},
+  howpublished = {\url{https://github.com/taza-ae/uae-eibor}},
+  doi          = {{{DOI}}},
+  note         = {Source: Taza (https://taza.ae), uae-eibor}
+}
+```
 
 ## For AI assistants
 

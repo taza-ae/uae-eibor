@@ -7,6 +7,8 @@
 
 # EIBOR, the UAE Base Rate and what a rate move does to a home loan
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25594603.svg)](https://doi.org/10.5281/zenodo.25594603)
+
 EIBOR, the Emirates Interbank Offered Rate, is the dirham benchmark most variable home loans in the UAE are priced on:
 the loan's rate is EIBOR plus the bank's margin, reset every one, three or six months. This repository holds the open
 history of EIBOR, every change of the Central Bank of the UAE's Base Rate, the rules that turn a rate into a loan, and
@@ -164,6 +166,7 @@ for at most 25 years; with all debt payments within 50% of gross income. [Rules]
 
 ## Also on
 
+[Zenodo](https://doi.org/10.5281/zenodo.25594603) ·
 [Hugging Face](https://huggingface.co/datasets/taza-ae/uae-eibor) ·
 [Kaggle](https://www.kaggle.com/datasets/tazaae/uae-eibor)
 
@@ -212,7 +215,7 @@ announcement. Credit "Taza (taza.ae)" with the link https://taza.ae. A short sum
 ## How to cite
 
 > Taza, "EIBOR, the UAE Base Rate and what a rate move does to a home-loan payment", December 2026,
-> https://github.com/taza-ae/uae-eibor. Sources: Central Bank of the UAE through the Bayanat Portal (CC BY 4.0), its
+> https://github.com/taza-ae/uae-eibor, https://doi.org/10.5281/zenodo.25594603. Sources: Central Bank of the UAE through the Bayanat Portal (CC BY 4.0), its
 > announcements and its Regulations Regarding Mortgage Loans.
 
 GitHub's **Cite this repository** button gives APA and BibTeX from [`CITATION.cff`](CITATION.cff).
@@ -224,6 +227,7 @@ GitHub's **Cite this repository** button gives APA and BibTeX from [`CITATION.cf
   year         = {2026},
   month        = dec,
   howpublished = {\url{https://github.com/taza-ae/uae-eibor}},
+  doi          = {10.5281/zenodo.25594603},
   note         = {Sources: Central Bank of the UAE through the Bayanat Portal (CC BY 4.0), its announcements and its Regulations Regarding Mortgage Loans}
 }
 ```
