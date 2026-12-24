@@ -55,6 +55,9 @@ SOFTWARE.
 - The fixing quoted in `data/reference_fixing.json` is © Central Bank of the UAE, read on its EIBOR page and quoted as
   one dated example. The Central Bank's daily fixings after 2016 are not in this repository; its site's own terms apply
   to them.
+- The 3-month EIBOR levels in `data/eibor_3m_reported.csv` are quoted from the Central Bank of the UAE's published
+  reports, which its Open Data Policy lets anyone reuse with the source named and linked:
+  https://centralbank.ae/en/open-data-landing/open-data-policy/
 - The announcements linked from the Base Rate table belong to the Central Bank of the UAE and the Emirates News Agency;
   the table takes dates and rates from them and links to the text.
 - The Regulations Regarding Mortgage Loans belong to the Central Bank of the UAE; the rule summaries are our own words.

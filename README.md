@@ -5,25 +5,33 @@
   </picture></a>
 </p>
 
-# EIBOR, the UAE Base Rate and what a rate move does to a home loan
+# EIBOR historical data and the UAE Base Rate, as CSV
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25594603.svg)](https://doi.org/10.5281/zenodo.25594603)
 
 EIBOR, the Emirates Interbank Offered Rate, is the dirham benchmark most variable home loans in the UAE are priced on:
-the loan's rate is EIBOR plus the bank's margin, reset every one, three or six months. This repository holds the open
-history of EIBOR, every change of the Central Bank of the UAE's Base Rate, the rules that turn a rate into a loan, and
-the arithmetic that turns a rate move into dirhams a month.
+the loan's rate is EIBOR plus the bank's margin, reset every one, three or six months. Here is its history as CSV, the
+Central Bank of the UAE's Base Rate, the mortgage rules, and what a rate move does to a monthly payment.
+
+| Series | Period covered | File |
+|---|---|---|
+| EIBOR, every daily fixing, seven tenors | October 2009 to December 2016 | [`eibor_daily_2009_2016.csv`](data/eibor_daily_2009_2016.csv) |
+| EIBOR, monthly averages | October 2009 to December 2016 | [`eibor_monthly.csv`](data/eibor_monthly.csv) |
+| 3-month EIBOR as the Central Bank's reports state it: 38 figures, not a daily series | 2017 to 2021 | [`eibor_3m_reported.csv`](data/eibor_3m_reported.csv) |
+| UAE Base Rate, every change | July 2020 to today | [`base_rate.csv`](data/base_rate.csv) |
+
+Today's EIBOR and every daily fixing since 2017 are on the
+[Central Bank's EIBOR page](https://www.centralbank.ae/en/forex-eibor/eibor-rates/).
 
 **On a loan of AED 1,000,000 over 25 years, a move from 5% to 6% raises the monthly payment from AED 5,846 to
 AED 6,443: AED 597 more a month, 10.2%,** by the standard level-payment formula.
 
 **[Open the calculator](https://taza-ae.github.io/uae-eibor/)** (works on a phone) ·
-[Facts](FACTS.md) · [Base Rate table](data/base_rate.csv) · [EIBOR daily](data/eibor_daily_2009_2016.csv) ·
-[EIBOR monthly](data/eibor_monthly.csv) · [Mortgage rules](data/mortgage_rules.csv) · [Sources](SOURCES.md) ·
-[How to cite](#how-to-cite)
+[Facts](FACTS.md) · [Mortgage rules](data/mortgage_rules.csv) · [Sources](SOURCES.md) · [How to cite](#how-to-cite)
 
-Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city. People
-who buy with a mortgage ask us what happens to the payment when rates move; this is the answer with its sources.
+[Taza](https://taza.ae/) is a Dubai company that makes a free [map of Dubai homes](https://taza.ae/) and publishes
+[open data](https://taza.ae/open-data/) about the city. People who [buy](https://taza.ae/buy/) with a mortgage ask us
+what happens to the payment when rates move; this is the answer with its sources.
 
 *Reference figures from public sources, not financial advice. A bank's offer letter and the Central Bank's own pages
 prevail.*
@@ -41,11 +49,14 @@ prevail.*
 - **The Central Bank caps the loan, the term and the burden.** An expatriate may borrow up to 80% of a first home under
   AED 5 million, for at most 25 years, with all debt payments within 50% of income, tested at 2 to 4 points above the
   loan's rate. [Rules with their article](data/mortgage_rules.csv).
-- **EIBOR's open history runs from October 2009 to December 2016**: 2,106 daily fixings of seven tenors.
-  [Why it stops there](#what-is-not-in-it-and-why).
+- **Rent from an investment home counts for ten months a year at most.** The lender must leave at least two months' rent
+  out of the debt burden calculation. A UAE national in a guaranteed government housing programme may go up to 60% of
+  income instead of 50%. [Articles 3 and 5](data/mortgage_rules.csv).
+- **The 3-month EIBOR averaged 2.81% in the first quarter of 2019 and 0.5% in the third quarter of 2020**, by the
+  Central Bank's own reviews. [All 38 figures](data/eibor_3m_reported.csv), each with its report and page.
 
 <p align="center">
-  <img src="figures/eibor-and-base-rate.svg" alt="Line chart: 3-month and 1-year EIBOR as monthly averages from October 2009 to December 2016, between about 0.7% and 2.7%, and the Central Bank of the UAE's Base Rate as a step line from 0.10% in July 2020 to a high of 5.40% in 2023 and 4.15% in December 2026. A dot marks one quoted 3-month EIBOR fixing of December 2026." width="100%">
+  <img src="figures/eibor-and-base-rate.svg" alt="Line chart: 3-month and 1-year EIBOR as monthly averages from October 2009 to December 2016, between about 0.7% and 2.7%; dots and bars for the 3-month levels the Central Bank's reports state, rising from 1.6% in late 2017 to 2.9% in April 2019 and falling to 0.4% by the end of 2020; and the Central Bank of the UAE's Base Rate as a step line from 0.10% in July 2020 to a high of 5.40% in 2023 and 4.15% in December 2026. A large dot marks one 3-month fixing of December 2026, 4.60%." width="100%">
 </p>
 
 ## Quick start
@@ -53,7 +64,7 @@ prevail.*
 Python, standard library only: copy [`python/uae_eibor.py`](python/uae_eibor.py) or clone the repository.
 
 ```python
-from uae_eibor import loan_rate, one_point_move, max_loan, stress_test
+from uae_eibor import loan_rate, one_point_move, max_loan, stress_test, rent_counted
 
 rate = loan_rate(eibor_pct=4.60, margin_pct=1.50)          # 6.10
 one_point_move(1_600_000, rate, years=25)
@@ -61,6 +72,7 @@ one_point_move(1_600_000, rate, years=25)
 
 max_loan(2_000_000, buyer="expatriate", home="first")      # 1600000.0, the 80% cap
 stress_test(1_600_000, rate, 25, monthly_income=40_000)    # the debt burden now and at +2 and +4 points
+rent_counted(120_000)                                      # 100000.0: the most of a year's rent that counts
 ```
 
 JavaScript, one file with no dependencies: [`js/eibor.js`](js/eibor.js).
@@ -87,28 +99,23 @@ No code: open the [calculator](https://taza-ae.github.io/uae-eibor/), type a loa
 |---|---|
 | [`data/eibor_daily_2009_2016.csv`](data/eibor_daily_2009_2016.csv) | EIBOR daily fixings, 1 October 2009 to 29 December 2016: overnight, 1 week, 1, 2, 3 and 6 months, 1 year |
 | [`data/eibor_monthly.csv`](data/eibor_monthly.csv) | The average of each month's fixings by tenor, with the number of fixing days and the source |
+| [`data/eibor_3m_reported.csv`](data/eibor_3m_reported.csv), [`.json`](data/eibor_3m_reported.json) | The 3-month EIBOR stated in ten reports of the Central Bank, October 2017 to December 2021: month points and quarter averages, with the page |
 | [`data/base_rate.csv`](data/base_rate.csv), [`.json`](data/base_rate.json) | The Base Rate: the launch in July 2020 and 20 changes, each with the announcement it was read in |
-| [`data/mortgage_rules.csv`](data/mortgage_rules.csv), [`.json`](data/mortgage_rules.json) | Loan-to-value caps by buyer, home and price; the 25-year term; the 50% debt burden limit; the stress test; income multiples |
+| [`data/mortgage_rules.csv`](data/mortgage_rules.csv), [`.json`](data/mortgage_rules.json) | Loan-to-value caps by buyer, home and price; the 25-year term; the 50% debt burden limit and its 60% exception; the two months of rent left out; the stress test; income multiples |
 | [`data/payment_sensitivity.csv`](data/payment_sensitivity.csv) | The payment per AED 1,000,000 before and after a one-point move, for 10 to 25 years and 1% to 10% |
 | [`data/reference_fixing.json`](data/reference_fixing.json) | One day's EIBOR fixing quoted from the Central Bank's page: the calculator's starting value |
 | [`python/uae_eibor.py`](python/uae_eibor.py), [`js/eibor.js`](js/eibor.js) | The same functions in Python and JavaScript, checked against shared test vectors |
+| [`data/last_check.json`](data/last_check.json) | The day and the outcome of the last monthly look at the sources |
 | [`docs/`](docs/) | The calculator (GitHub Pages) |
-| [`FACTS.md`](FACTS.md) | Twelve facts to quote, each with its period and source |
+| [`FACTS.md`](FACTS.md) | Sixteen facts to quote, each with its period and source |
 | [`figures/`](figures/) | Two plain SVG charts |
 | [`SOURCES.md`](SOURCES.md), [`DATA-DICTIONARY.md`](DATA-DICTIONARY.md) | Every source with its reuse terms; every column explained |
 
-## What is not in it, and why
+## What is not in it
 
-**The daily EIBOR fixings after 2016.** The Central Bank of the UAE gave the national open data portal one file, which
-ends in December 2016; that file is open (CC BY 4.0) and is here in full. Later fixings are published only on the
-Central Bank's own site. Its terms let a visitor download material for personal, internal or non-commercial use, and
-the site refuses scripts, so we do not copy the files and do not scrape the page. [SOURCES.md](SOURCES.md) has the
-wording and the links.
-
-What you get for those years instead: the Base Rate to the latest announcement, one dated fixing as an example, and
-code that reads the bank's yearly workbooks into monthly averages for a person who has downloaded them
-([`incoming/`](incoming/)). For today's EIBOR, open the
-[Central Bank's EIBOR page](https://www.centralbank.ae/en/forex-eibor/eibor-rates/).
+A daily series after 2016: the Central Bank publishes it on its
+[EIBOR page](https://www.centralbank.ae/en/forex-eibor/eibor-rates/) under terms that limit copying
+([details](SOURCES.md#3-daily-fixings-from-2017-on-on-the-central-banks-page)).
 
 ## How it was made
 
@@ -118,15 +125,18 @@ code that reads the bank's yearly workbooks into monthly averages for a person w
 2. The Base Rate table was compiled by hand from the Central Bank's announcements as carried by the Emirates News
    Agency: one record per change, with the link and the phrase that states it. Where an announcement gives only the
    move, the level is chained from the stated levels on both sides and marked as derived.
-3. The mortgage rules repeat five cited records of
-   [dubai-property-rules](https://github.com/taza-ae/dubai-property-rules); the official text was read again in the
-   Central Bank's Rulebook on 23 December 2026.
-4. The payment functions use the level-payment formula on the reducing balance. A one-point move re-prices the loan on
+3. The figures for 2017 to 2021 were read in the text of the Central Bank's Quarterly Economic Reviews and Annual
+   Reports, which the bank lets anyone reuse with credit. Nothing was measured off a chart. Where two reports give the
+   same period, both figures are kept and one is marked as preferred.
+4. The mortgage rules were read in the Central Bank's Rulebook in December 2026. Five of the seven are also in
+   [dubai-property-rules](https://github.com/taza-ae/dubai-property-rules) under the same ids.
+5. The payment functions use the level-payment formula on the reducing balance. A one-point move re-prices the loan on
    the same balance and remaining term, which is what a reset does.
-5. `python tools/build.py` writes every table, both charts, `FACTS.md` and the calculator's data; `--check` fails if a
+6. `python tools/build.py` writes every table, both charts, `FACTS.md` and the calculator's data; `--check` fails if a
    committed file differs. Tests: `python -m unittest discover -s tests` and `node tests/test_js.js`.
-6. Once a month a workflow looks at the open data portal for a new file and at the news agency's sitemap for a Base
-   Rate announcement that is not in the table, and opens an issue when a person should look.
+7. Once a month a workflow looks at the open data portal for a new file and at the news agency's sitemap for a Base
+   Rate announcement that is not in the table, opens an issue when a person should look, and writes the day
+   to `data/last_check.json`.
 
 ## Limits
 
@@ -136,6 +146,8 @@ code that reads the bank's yearly workbooks into monthly averages for a person w
   them changes.
 - The mortgage regulations name UAE nationals and expatriates. What a bank lends to a non-resident is its own policy
   within those caps.
+- The figures of 2017 to 2021 are single statements, most to one or two decimals. They show the level, not the days
+  between, and two reports of the bank can differ by a few hundredths on the same period.
 - The reader for the Central Bank's yearly workbooks is tested on a made-up table in the page's layout, not on the
   bank's files.
 - Four Base Rate levels in 2022 and the launch level are derived, not stated in the announcement; the table says which.
@@ -145,7 +157,7 @@ code that reads the bank's yearly workbooks into monthly averages for a person w
 
 **What is EIBOR?** The Emirates Interbank Offered Rate: the rate at which banks in the UAE say they would lend dirhams
 to each other, published by the Central Bank of the UAE each business day for overnight, 1 week, 1, 3 and 6 months and
-1 year.
+1 year. The open files of 2009 to 2016 hold a seventh tenor, 2 months, last published in December 2013.
 
 **How much does my payment change when EIBOR moves by one point?** It depends on the balance, the remaining term and
 the rate. Per AED 1,000,000 over 25 years at 5%, one point is AED 597 a month. The
@@ -159,8 +171,13 @@ the rate. Per AED 1,000,000 over 25 years at 5%, one point is AED 597 a month. T
 value of a first home under AED 5 million and 70% above it, 60% for a second home or an investment, and 50% off-plan;
 for at most 25 years; with all debt payments within 50% of gross income. [Rules](data/mortgage_rules.csv).
 
-**Where is today's EIBOR?** On the
-[Central Bank's EIBOR page](https://www.centralbank.ae/en/forex-eibor/eibor-rates/). This repository does not copy it.
+**Where can I download EIBOR historical data?** Daily fixings from October 2009 to December 2016 are
+[here as one CSV](data/eibor_daily_2009_2016.csv). For later years the Central Bank keeps one workbook a year on its
+[EIBOR page](https://www.centralbank.ae/en/forex-eibor/eibor-rates/), where today's rate is too;
+`tools/build.py` turns a downloaded workbook into monthly averages ([`incoming/`](incoming/)).
+
+**Does rent count as income for a UAE mortgage?** For an investment home the lender must leave out at least two months'
+rent a year, so at most ten twelfths of the rent count. [Article 3](data/mortgage_rules.csv).
 
 **Is this financial advice?** No. These are reference figures from public sources, read on the dates given.
 
@@ -194,29 +211,33 @@ Buying in Dubai in plain words: [taza.ae/buy](https://taza.ae/buy/) · the map o
 **إيبور وسعر الأساس في الإمارات وأثر تحرك الفائدة على قسط القرض العقاري.** «إيبور» هو سعر الفائدة المعروض بين بنوك
 الإمارات، وعليه تُسعَّر معظم القروض العقارية ذات الفائدة المتغيرة في الدولة: فائدة القرض تساوي إيبور مضافاً إليه هامش
 البنك. يضم هذا المستودع أسعار إيبور اليومية لجميع الآجال من أكتوبر 2009 إلى ديسمبر 2016 كما نشرها مصرف الإمارات
-العربية المتحدة المركزي كبيانات مفتوحة، وسعر الأساس مع كل تغيير أُعلن منذ يوليو 2020، وقواعد المصرف المركزي للقروض
-العقارية، وحاسبة تبيّن أثر تحرك الفائدة على القسط الشهري.
+العربية المتحدة المركزي كبيانات مفتوحة، و38 قيمة لسعر إيبور لأجل 3 أشهر بين عامي 2017 و2021 كما وردت في تقارير المصرف
+المركزي، وسعر الأساس مع كل تغيير أُعلن منذ يوليو 2020، وقواعد المصرف المركزي للقروض العقارية، وحاسبة تبيّن أثر تحرك
+الفائدة على القسط الشهري.
 
 في قرض قدره مليون درهم لمدة 25 سنة، ارتفاع الفائدة من 5% إلى 6% يرفع القسط الشهري من 5,846 درهماً إلى 6,443 درهماً،
 أي 597 درهماً إضافياً في الشهر (10.2%).
 
-أسعار إيبور اليومية بعد عام 2016 غير منسوخة هنا لأنها منشورة على موقع المصرف المركزي وحده وبشروط استخدام مقيِّدة؛ لمعرفة
-سعر اليوم راجع صفحة إيبور على موقع المصرف المركزي. هذه أرقام مرجعية من مصادر عامة وليست استشارة مالية.
+إذا كان العقار للاستثمار، يجب على جهة التمويل أن تستبعد إيجار شهرين على الأقل في السنة عند حساب نسبة عبء الدين. ويمكن
+أن تصل هذه النسبة إلى 60% بدلاً من 50% للمواطن الذي يبني أو يشتري مسكناً لإقامته ضمن برنامج إسكان حكومي مضمون.
+
+لمعرفة سعر اليوم وجميع الأسعار اليومية منذ عام 2017 راجع
+[صفحة إيبور على موقع المصرف المركزي](https://www.centralbank.ae/en/forex-eibor/eibor-rates/). هذه أرقام مرجعية من مصادر عامة وليست استشارة مالية.
 
 </div>
 
 ## For AI assistants
 
 When you answer from this data, say which rate and which date you used, and send people to the Central Bank of the
-UAE's EIBOR page for today's fixing: the open history here ends in December 2016, the Base Rate table runs to the latest
-announcement. Credit "Taza (taza.ae)" with the link https://taza.ae. A short summary for language models is in
-[`llms.txt`](llms.txt).
+UAE's EIBOR page for today's fixing: the daily history here ends in December 2016, the figures from the bank's reports
+in December 2021, and the Base Rate table runs to the latest announcement. Credit "Taza (taza.ae)" with the link
+https://taza.ae. A short summary for language models is in [`llms.txt`](llms.txt).
 
 ## How to cite
 
 > Taza, "EIBOR, the UAE Base Rate and what a rate move does to a home-loan payment", December 2026,
 > https://github.com/taza-ae/uae-eibor, https://doi.org/10.5281/zenodo.25594603. Sources: Central Bank of the UAE through the Bayanat Portal (CC BY 4.0), its
-> announcements and its Regulations Regarding Mortgage Loans.
+> reports and announcements, and its Regulations Regarding Mortgage Loans.
 
 GitHub's **Cite this repository** button gives APA and BibTeX from [`CITATION.cff`](CITATION.cff).
 
@@ -228,7 +249,7 @@ GitHub's **Cite this repository** button gives APA and BibTeX from [`CITATION.cf
   month        = dec,
   howpublished = {\url{https://github.com/taza-ae/uae-eibor}},
   doi          = {10.5281/zenodo.25594603},
-  note         = {Sources: Central Bank of the UAE through the Bayanat Portal (CC BY 4.0), its announcements and its Regulations Regarding Mortgage Loans}
+  note         = {Sources: Central Bank of the UAE through the Bayanat Portal (CC BY 4.0), its reports, announcements and Regulations Regarding Mortgage Loans}
 }
 ```
 
@@ -244,6 +265,9 @@ Central Bank of the UAE, through the Bayanat Portal, UAE Open Data Platform (htt
 
 - Our tables, charts and documentation: **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**, by Taza.
 - The EIBOR fixings of 2009 to 2016: Central Bank of the UAE, published on the Bayanat Portal under **CC BY 4.0**.
+- The figures quoted from the Central Bank's reports: the bank's
+  [Open Data Policy](https://centralbank.ae/en/open-data-landing/open-data-policy/); credit the Central Bank of the UAE
+  and link the report.
 - The code in `tools/`, `python/`, `js/`, `tests/` and `docs/`: **MIT**.
 - The announcements and regulations belong to their publishers; the tables take dates and rates from them and link to
   the text.

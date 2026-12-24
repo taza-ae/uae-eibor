@@ -33,6 +33,24 @@ One row per calendar month: the plain average of that month's daily fixings, fou
 | `overnight` … `year_1` | Average of the tenor's fixings in the month. Empty when the tenor was published on fewer than half of the month's fixing days |
 | `source` | `open_data_portal_daily`: averaged from the open daily file. `central_bank_yearly_file`: averaged from a yearly workbook a person downloaded from the Central Bank's page (none in the published file; see [SOURCES.md](SOURCES.md)) |
 
+## data/eibor_3m_reported.csv and data/eibor_3m_reported.json
+
+The 3-month EIBOR as the Central Bank of the UAE states it in the text of its reports, October 2017 to December 2021:
+38 figures from ten reports. It is a list of quoted levels, not a daily or monthly series.
+
+| Column | What it holds |
+|---|---|
+| `period` | Month (`2019-06`) or quarter (`2019-Q2`) the figure is for |
+| `measure` | `start of month`, `middle of month`, `end of month`, `month` (the report names only the month) or `quarter average` |
+| `rate_pct` | The rate, with the decimals the report prints |
+| `preferred` | `yes` for one figure per period and measure: the one with more decimals, then the one from the later report. `no` for the other |
+| `report` | Title of the report |
+| `where` | Printed page and section |
+| `source_url` | The report on the Central Bank's site |
+| `read` | Day the report was read |
+
+The JSON groups the same figures by report.
+
 ## data/base_rate.csv and data/base_rate.json
 
 One row per announced change of the Central Bank of the UAE's Base Rate, the rate of its Overnight Deposit Facility,
@@ -53,19 +71,19 @@ table was put together.
 
 ## data/mortgage_rules.csv and data/mortgage_rules.json
 
-Five rules of the Central Bank of the UAE's Regulations Regarding Mortgage Loans, repeated from the cited records of
+Seven rules of the Central Bank of the UAE's Regulations Regarding Mortgage Loans. Five are also in
 [dubai-property-rules](https://github.com/taza-ae/dubai-property-rules) under the same ids.
 
 | Column | What it holds |
 |---|---|
-| `id` | `cbuae.ltv`, `cbuae.tenor_max`, `cbuae.dbr_max`, `cbuae.dbr_stress_test`, `cbuae.income_multiple_max` |
+| `id` | `cbuae.ltv`, `cbuae.tenor_max`, `cbuae.dbr_max`, `cbuae.dbr_stress_test`, `cbuae.income_multiple_max`, `cbuae.dbr_rent_deduction`, `cbuae.dbr_housing_programme` |
 | `title`, `summary` | The rule in our own words |
 | `value` | The rule as data: a number, or JSON with the bands (buyer, home, price limit, cap) |
 | `unit` | Unit of `value` |
-| `effective_from` | First day the rule applies in this form |
+| `effective_from` | First day the rule applies in this form; for the housing programme rule, the date of the consolidated version that was read |
 | `where` | Article and item of the regulations |
 | `source_title`, `source_url` | The official text |
-| `reference` | The repository the record is repeated from |
+| `reference` | The repository that holds the same record; empty for the two rules that are only here |
 | `checked` | Day the official text was last read |
 
 The JSON adds `applies_to` and, where needed, a `note`.
@@ -88,6 +106,12 @@ What a move of one percentage point does to the level monthly payment of a loan 
 
 One day's EIBOR fixing (six tenors), quoted from the Central Bank's EIBOR page with the date it was read. It is the
 calculator's starting value and the dot on the charts. It is not a series.
+
+## data/last_check.json
+
+Written by the monthly look at the sources: `looked_on` is the day of the last run; for the open data portal and the
+news sitemap, `answered_on` is the last day the source answered and `result` what it showed. When a source does not
+answer, its earlier date stays.
 
 ## data/summary.json
 

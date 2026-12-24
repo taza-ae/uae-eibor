@@ -12,6 +12,8 @@ This repository includes data of the Central Bank of the UAE:
   Emirates Interbank Offered Rates, October 2009 to December 2016, published on the Bayanat Portal, UAE Open Data
   Platform (https://bayanat.ae/en), under CC BY 4.0. Changes made: dates normalised, rows sorted, columns renamed,
   monthly averages added. No value was changed.
+  Levels of the 3-month EIBOR, 2017 to 2021, quoted from its Quarterly Economic Reviews and Annual Reports under its
+  Open Data Policy; each row links the report.
   One EIBOR fixing quoted as a dated example: (c) Central Bank of the UAE.
 
 The Base Rate table is compiled from the Central Bank of the UAE's announcements as carried by the Emirates News Agency.
