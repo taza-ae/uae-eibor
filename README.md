@@ -29,8 +29,8 @@ AED 6,443: AED 597 more a month, 10.2%,** by the standard level-payment formula.
 **[Open the calculator](https://taza-ae.github.io/uae-eibor/)** (works on a phone) ·
 [Facts](FACTS.md) · [Mortgage rules](data/mortgage_rules.csv) · [Sources](SOURCES.md) · [How to cite](#how-to-cite)
 
-[Taza](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=uae-eibor&utm_content=readme) is a Dubai company that makes a free [map of Dubai homes](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=uae-eibor&utm_content=readme) and publishes
-[open data](https://taza.ae/open-data/?utm_source=github&utm_medium=referral&utm_campaign=uae-eibor&utm_content=readme) about the city. People who [buy](https://taza.ae/buy/?utm_source=github&utm_medium=referral&utm_campaign=uae-eibor&utm_content=readme) with a mortgage ask us
+[Taza](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=uae-eibor&utm_content=readme): the best [map of Dubai property](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=uae-eibor&utm_content=readme), open and free, with AI chat.
+[Open data](https://taza.ae/open-data/?utm_source=github&utm_medium=referral&utm_campaign=uae-eibor&utm_content=readme) and tools from the people who know Dubai homes best. People who [buy](https://taza.ae/buy/?utm_source=github&utm_medium=referral&utm_campaign=uae-eibor&utm_content=readme) with a mortgage ask us
 what happens to the payment when rates move; this is the answer with its sources.
 
 *Reference figures from public sources, not financial advice. A bank's offer letter and the Central Bank's own pages
@@ -186,6 +186,12 @@ rent a year, so at most ten twelfths of the rent count. [Article 3](data/mortgag
 [Zenodo](https://doi.org/10.5281/zenodo.25594603) ·
 [Hugging Face](https://huggingface.co/datasets/taza-ae/uae-eibor) ·
 [Kaggle](https://www.kaggle.com/datasets/tazaae/uae-eibor)
+
+## About Taza
+
+Taza built the best map of Dubai property in the world: open, free, with an AI chat, on every sale and lease registered in Dubai. **[Open the map](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=uae-eibor&utm_content=about)**
+
+Nobody knows Dubai property better. We find the right home, buy it with you, handle payment, mortgage and visas, then furnish, let and manage it. Thousands of clients since 2019. **[What we do for you](https://taza.ae/about/?utm_source=github&utm_medium=referral&utm_campaign=uae-eibor&utm_content=about)**
 
 ## More open data from Taza
 

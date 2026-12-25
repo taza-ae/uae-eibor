@@ -21,5 +21,5 @@ These are reference figures from public sources, not financial advice; a bank's 
 
 - [Calculator](https://taza-ae.github.io/uae-eibor/): type a loan, move EIBOR, see the payment; works on a phone
 - [dubai-property-rules](https://github.com/taza-ae/dubai-property-rules): the rules of buying, borrowing and renting in Dubai, each with its official source
-- [Taza](https://taza.ae/): Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city
+- [Taza](https://taza.ae/): the best map of Dubai property, open and free, with AI chat. Open data and tools from the people who know Dubai homes best
 - [All open data and tools from Taza](https://taza.ae/open-data/)
