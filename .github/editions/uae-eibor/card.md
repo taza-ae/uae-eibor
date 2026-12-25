@@ -17,7 +17,8 @@ On a loan of AED 1,000,000 over 25 years, a move from 5% to 6% adds AED 597 a mo
 
 **[Calculator](https://taza-ae.github.io/uae-eibor/)** · [GitHub]({{GITHUB_URL}}) (Python and JavaScript functions, tests) ·
 [DOI {{DOI}}](https://doi.org/{{DOI}}) ·
-<!--hf-->[Kaggle edition](https://www.kaggle.com/datasets/{{KAGGLE_ID}}/uae-eibor)<!--/hf--><!--kaggle-->[Hugging Face edition](https://huggingface.co/datasets/{{HF_ID}}/uae-eibor)<!--/kaggle-->
+<!--hf-->[Kaggle edition](https://www.kaggle.com/datasets/{{KAGGLE_ID}}/uae-eibor)<!--/hf--><!--kaggle-->[Hugging Face edition](https://huggingface.co/datasets/{{HF_ID}}/uae-eibor)<!--/kaggle--> ·
+[All open data from Taza](https://taza.ae/open-data/)
 
 *Reference figures from public sources, not financial advice. A bank's offer letter and the Central Bank's own pages
 prevail.*
